@@ -1,0 +1,1432 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#8fd3ff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ต้าเหลียน">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>ต้าเหลียนหน้าหนาว</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+/* Layout: kawaii sticker travel journal — dotted cream paper, white-outlined cartoon stickers scattered on every section, washi-tape headings; each day opens with its own sticker scene */
+:root{
+  --bg:#fff8ef; --dot:#f1e2cf; --surface:#ffffff; --ink:#3b2f45; --muted:#7d6f86; --line:#f0dfcc;
+  --k-pink:#ff8fb1; --k-pink-soft:#ffe3ec; --k-yellow:#ffd25e; --k-yellow-soft:#fff2c9;
+  --k-sky:#8fd3ff; --k-sky-soft:#e2f4ff; --k-blue:#4f8de8; --k-mint:#7fdcbc; --k-mint-soft:#dcf7ec;
+  --k-red:#f0605a; --k-orange:#ffa75e; --k-cream:#fff6e4; --k-brown:#b98059; --k-ink:#3b2f45; --k-white:#ffffff;
+  --accent:#e85a8c; --ok:#2e8a64;
+  --f-display:"Mali","Noto Sans Thai",system-ui,sans-serif;
+  --f-body:"Noto Sans Thai",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#1f1a2b; --dot:#2c2540; --surface:#2a2338; --ink:#f6eefa; --muted:#bcaecb; --line:#3b3250;
+  --k-pink-soft:#4a2a3c; --k-yellow-soft:#4a3f22; --k-sky-soft:#1f3850; --k-mint-soft:#1e3d33;
+  --accent:#ff8fb8; --ok:#7fdcbc; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1f1a2b; --dot:#2c2540; --surface:#2a2338; --ink:#f6eefa; --muted:#bcaecb; --line:#3b3250;
+  --k-pink-soft:#4a2a3c; --k-yellow-soft:#4a3f22; --k-sky-soft:#1f3850; --k-mint-soft:#1e3d33;
+  --accent:#ff8fb8; --ok:#7fdcbc; color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);background-image:radial-gradient(var(--dot) 1.6px,transparent 1.6px);background-size:22px 22px;color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.7;padding-block:0 72px}
+.pad{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:860px;margin:0 auto}
+h1,h2,h3,h4{text-wrap:balance;line-height:1.3;margin:0;font-family:var(--f-display)}
+a{color:var(--accent)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
+
+/* svg fills */
+.f-pink{fill:var(--k-pink)}.f-yellow{fill:var(--k-yellow)}.f-sky{fill:var(--k-sky)}.f-blue{fill:var(--k-blue)}.f-mint{fill:var(--k-mint)}
+.f-red{fill:var(--k-red)}.f-orange{fill:var(--k-orange)}.f-cream{fill:var(--k-cream)}.f-brown{fill:var(--k-brown)}.f-ink{fill:var(--k-ink)}.f-white{fill:var(--k-white)}
+.s-ink{stroke:var(--k-ink);fill:none;stroke-linecap:round;stroke-linejoin:round}
+.s-white{stroke:var(--k-white);fill:none;stroke-linecap:round}
+.s-blue{stroke:var(--k-blue);fill:none;stroke-linecap:round}
+.s-pink{stroke:var(--k-pink);fill:none;stroke-linecap:round}
+
+/* sticker */
+.stk{display:inline-block;width:var(--s,72px);height:var(--s,72px);transform:rotate(var(--r,0deg));transition:transform .25s cubic-bezier(.3,1.6,.6,1);
+  filter:drop-shadow(2.5px 0 0 var(--k-white)) drop-shadow(-2.5px 0 0 var(--k-white)) drop-shadow(0 2.5px 0 var(--k-white)) drop-shadow(0 -2.5px 0 var(--k-white)) drop-shadow(0 5px 6px rgba(59,47,69,.22))}
+.stk svg{width:100%;height:100%;display:block;overflow:visible}
+.stk:hover{transform:rotate(calc(var(--r,0deg) * -1)) scale(1.12)}
+@media (prefers-reduced-motion:no-preference){.bob{animation:bob 3.2s ease-in-out infinite}.bob2{animation:bob 3.8s ease-in-out .6s infinite}}
+@keyframes bob{50%{translate:0 -8px}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:linear-gradient(170deg,var(--k-sky) 0%,#b7c8ff 55%,var(--k-pink) 130%);color:var(--k-ink)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .wrap{position:relative;padding-block:56px 44px}
+.hero .layout{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:20px;align-items:center}
+.kicker{display:inline-block;font-family:var(--f-mono);font-size:13px;letter-spacing:.06em;background:var(--k-white);color:var(--k-ink);padding:3px 12px;border-radius:999px;transform:rotate(-2deg)}
+.hero h1{font-size:clamp(52px,12vw,96px);font-weight:700;color:var(--k-white);line-height:1.05;margin-top:12px;
+  text-shadow:3px 3px 0 var(--k-pink),-2px -2px 0 var(--k-blue),0 8px 18px rgba(59,47,69,.25)}
+.hero h1 .zh{font-size:.45em;vertical-align:middle;background:var(--k-red);color:var(--k-white);text-shadow:none;padding:2px 12px;border-radius:12px;margin-left:8px;display:inline-block;transform:rotate(4deg)}
+.hero .sub{font-family:var(--f-display);font-size:clamp(18px,3.4vw,23px);font-weight:600;margin-top:6px;color:var(--k-ink)}
+.hero p.lede{max-width:50ch;margin:10px 0 0;color:var(--k-ink)}
+.prefs{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.prefs span{font-size:13px;font-weight:600;padding:3px 12px;border-radius:999px;background:var(--k-white);color:var(--k-ink);box-shadow:0 2px 0 rgba(59,47,69,.15)}
+.prefs span:nth-child(3n+1){transform:rotate(-2deg)}.prefs span:nth-child(3n){transform:rotate(2deg)}
+.stickerpile{position:relative;height:260px}
+.stickerpile .stk{position:absolute}
+.count{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.count div{min-width:74px;padding:8px 10px;border-radius:16px;background:var(--k-white);color:var(--k-ink);text-align:center;box-shadow:0 4px 0 rgba(59,47,69,.18)}
+.count div:nth-child(odd){transform:rotate(-2deg)}.count div:nth-child(even){transform:rotate(2deg)}
+.count b{display:block;font-family:var(--f-display);font-size:28px;font-variant-numeric:tabular-nums;line-height:1.2;color:var(--accent)}
+.count span{font-size:12px;color:var(--k-ink)}
+.cta{margin-top:22px;display:flex;gap:10px;flex-wrap:wrap}
+.btn{border:0;border-radius:999px;padding:10px 20px;font-family:var(--f-display);font-weight:700;font-size:15px;box-shadow:0 4px 0 rgba(59,47,69,.25);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(59,47,69,.25)}
+.btn.pink{background:var(--k-pink);color:var(--k-white)}
+.btn.white{background:var(--k-white);color:var(--k-ink)}
+.btn.yellow{background:var(--k-yellow);color:var(--k-ink)}
+.facts{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;font-size:14px}
+.facts span{background:rgba(255,255,255,.7);color:var(--k-ink);padding:2px 10px;border-radius:8px}
+.facts b{font-family:var(--f-mono);font-weight:500;margin-right:6px}
+.wave{display:block;width:100%;height:28px}
+.wave path{fill:var(--bg)}
+
+/* ticket picker */
+.picker{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:var(--bg);border-bottom:2px dashed var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.tickets{display:flex;gap:12px;overflow-x:auto;padding-block:12px;scrollbar-width:none}
+.tickets::-webkit-scrollbar{display:none}
+.ticket{flex:none;display:flex;align-items:center;gap:10px;border:0;background:var(--surface);border-radius:18px;padding:6px 14px 6px 6px;text-align:left;box-shadow:0 3px 0 var(--line);transition:transform .2s}
+.ticket .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--k-sky-soft)}
+.ticket .ic svg{width:30px;height:30px}
+.ticket .d{font-family:var(--f-display);font-size:18px;font-weight:700;line-height:1.1;display:block}
+.ticket .t{font-size:12px;color:var(--muted);white-space:nowrap}
+.ticket[aria-selected="true"]{background:var(--k-pink);color:var(--k-white);transform:rotate(-2deg) scale(1.04)}
+.ticket[aria-selected="true"] .t{color:var(--k-white)}
+.ticket[aria-selected="true"] .ic{background:var(--k-white)}
+
+/* day */
+.dayview{padding-block:26px 0}
+.scene{position:relative;height:190px;border-radius:26px;overflow:hidden;border:4px solid var(--k-white);box-shadow:0 6px 0 var(--line)}
+.scene .sky{position:absolute;inset:0}
+.scene .stk{position:absolute}
+.scene .label{position:absolute;left:18px;bottom:16px;background:var(--k-white);color:var(--k-ink);font-family:var(--f-display);font-weight:700;padding:4px 14px;border-radius:12px;transform:rotate(-3deg);font-size:15px;box-shadow:0 3px 0 rgba(59,47,69,.18)}
+.dayhead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:20px}
+.dayhead h2{font-size:clamp(24px,5vw,32px);font-weight:700}
+.dayhead .sub{color:var(--muted);font-size:15px;margin-top:4px;max-width:60ch}
+.daycost{font-family:var(--f-display);font-weight:600;font-size:14px;color:var(--ok);background:var(--k-mint-soft);display:inline-block;padding:2px 12px;border-radius:999px;margin-top:8px}
+.nav2{display:flex;gap:8px}
+.nav2 button{width:44px;height:44px;border-radius:50%;border:0;background:var(--k-yellow);color:var(--k-ink);font-size:18px;font-weight:700;box-shadow:0 3px 0 rgba(59,47,69,.2)}
+.nav2 button:disabled{opacity:.35;cursor:default}
+.sunbar{margin-top:16px;position:relative;height:30px;border-radius:999px;overflow:hidden;background:linear-gradient(90deg,#6c6fc9 0%,var(--k-sky) 18%,var(--k-yellow-soft) 55%,var(--k-orange) 74%,#6c6fc9 80%,#3d3a78 100%)}
+.sunbar span{position:absolute;top:50%;transform:translateY(-50%);font-family:var(--f-mono);font-size:11px;padding:0 10px;color:var(--k-white)}
+.sunbar .l{left:0}.sunbar .r{right:0}
+.sunbar .s{left:74%;transform:translate(-50%,-50%);background:var(--k-white);border-radius:999px;color:var(--k-ink)}
+.sunnote{font-size:13px;color:var(--muted);margin-top:6px}
+
+.timeline{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:16px}
+.stop{display:grid;grid-template-columns:70px 1fr;gap:14px;opacity:0;transform:translateY(10px);animation:rise .45s ease forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+.stop .when{font-family:var(--f-display);font-weight:600;font-size:13px;color:var(--muted);padding-top:18px;text-align:right;line-height:1.3}
+.card{background:var(--surface);border-radius:20px;padding:16px 18px 14px 74px;min-width:0;position:relative;box-shadow:0 4px 0 var(--line);border:2px solid var(--line)}
+.card .cstk{position:absolute;left:12px;top:14px;--s:48px}
+.stop:nth-child(odd) .card{transform:rotate(-.4deg)}.stop:nth-child(even) .card{transform:rotate(.4deg)}
+.stop.sunset .card{background:linear-gradient(180deg,var(--k-yellow-soft),var(--surface) 70%);border-color:var(--k-yellow)}
+.stop.tram .card{background:linear-gradient(180deg,var(--k-pink-soft),var(--surface) 70%);border-color:var(--k-pink)}
+.card h3{font-size:18px;font-weight:700;padding-right:60px}
+.photo{margin:12px 0 4px -58px;background:var(--k-white);padding:8px 8px 6px;border-radius:6px;box-shadow:0 4px 10px rgba(59,47,69,.18);transform:rotate(-1deg);max-width:calc(100% + 58px)}
+.stop:nth-child(even) .photo{transform:rotate(1deg)}
+.photo img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:3px;background:var(--k-sky-soft)}
+.photo figcaption{font-size:12px;color:#6b5f73;margin-top:5px;line-height:1.4}
+.photo figcaption b{font-family:var(--f-display);color:#3b2f45;font-size:13px}
+.photo figcaption a{color:#6b5f73}
+.card p{margin:4px 0 0;font-size:15px}
+.zh{font-size:14px;color:var(--muted);margin-top:6px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.zh a{font-size:13px;text-decoration:none;border-bottom:1.5px solid currentColor;font-weight:600}
+.copy{border:0;background:var(--k-sky-soft);color:var(--ink);border-radius:999px;font-size:12px;padding:2px 10px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tag{font-size:12px;font-weight:600;padding:1px 10px;border-radius:999px;background:var(--bg);color:var(--muted)}
+.tag.c1{background:var(--k-sky-soft);color:var(--ink)}
+.tag.c2{background:var(--k-pink-soft);color:var(--ink)}
+.tag.c3{background:var(--k-yellow);color:var(--k-ink)}
+.tag.c4{background:var(--k-mint-soft);color:var(--ink)}
+.tag.sun{background:var(--k-yellow);color:var(--k-ink)}
+.tag.cost{background:var(--k-mint-soft);color:var(--ok);font-family:var(--f-mono)}
+.tag.photo{background:var(--k-yellow-soft);color:var(--ink)}
+.heart{position:absolute;top:12px;right:12px;display:flex;align-items:center;gap:4px;border:0;background:var(--k-pink-soft);border-radius:999px;padding:5px 11px 5px 9px;font-size:13px;font-weight:700;color:var(--accent);transition:transform .15s}
+.heart svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2}
+.heart.on{background:var(--k-pink);color:var(--k-white)}
+.heart.on svg{fill:currentColor}
+.heart.both{background:var(--k-red);color:var(--k-white)}
+.heart.pop{animation:pop .4s cubic-bezier(.3,1.8,.5,1)}
+@keyframes pop{50%{transform:scale(1.35) rotate(-8deg)}}
+.alt{margin:16px 0 0 84px;border:2px dashed var(--k-pink);border-radius:18px;padding:12px 16px;font-size:15px;background:var(--surface)}
+.alt b{font-family:var(--f-display)}
+
+/* sections */
+section.block{padding-block:64px 0;position:relative}
+.tape{display:inline-block;font-family:var(--f-display);font-weight:700;font-size:13px;padding:3px 16px;transform:rotate(-2deg);background:repeating-linear-gradient(45deg,var(--k-yellow) 0 8px,var(--k-yellow-soft) 8px 16px);color:var(--k-ink);border-radius:3px;opacity:.95}
+.block h2{font-size:clamp(26px,5.4vw,34px);font-weight:700;margin-top:8px}
+.block .sub{color:var(--muted);margin:6px 0 20px;max-width:60ch}
+.corner{position:absolute;right:0;top:44px;--s:76px}
+
+.panel{background:var(--surface);border-radius:24px;padding:20px;border:2px solid var(--line);box-shadow:0 5px 0 var(--line)}
+.btotal{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-bottom:16px}
+.btotal b{font-family:var(--f-display);font-size:clamp(32px,7vw,44px);color:var(--accent);font-variant-numeric:tabular-nums}
+.btotal span{color:var(--muted);font-size:14px}
+.stack{display:flex;height:18px;border-radius:999px;overflow:hidden;margin-bottom:16px;border:3px solid var(--k-white);box-shadow:0 2px 0 var(--line)}
+.stack i{display:block;height:100%}
+.brows{display:grid;gap:10px}
+.brow{display:grid;grid-template-columns:16px minmax(0,1fr) auto;gap:10px;align-items:start;font-size:15px}
+.brow .sw{width:14px;height:14px;border-radius:50%;margin-top:6px}
+.brow .amt{font-family:var(--f-mono);font-size:14px;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.brow small{display:block;color:var(--muted);font-size:13px}
+.rate{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px;font-size:14px;color:var(--muted)}
+.rate input{width:76px;font:inherit;font-family:var(--f-mono);padding:4px 8px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.saves{margin-top:14px;font-size:14px;border-top:2px dashed var(--line);padding-top:12px}
+.saves ul{margin:4px 0 0;padding-left:18px}
+
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.note{background:var(--surface);border-radius:20px;padding:16px 18px;min-width:0;border:2px solid var(--line);box-shadow:0 4px 0 var(--line);position:relative}
+.note:nth-child(odd){transform:rotate(-.6deg)}.note:nth-child(even){transform:rotate(.6deg)}
+.note::before{content:"";position:absolute;top:-10px;left:50%;width:70px;height:20px;transform:translateX(-50%) rotate(-3deg);background:var(--k-pink-soft);opacity:.9;border-radius:2px}
+.note:nth-child(2)::before{background:var(--k-sky-soft)}.note:nth-child(3)::before{background:var(--k-mint-soft)}.note:nth-child(4)::before{background:var(--k-yellow-soft)}
+.note h3{font-size:17px;margin-bottom:6px}
+.note ul{margin:0;padding-left:18px;font-size:15px}
+.note li{margin-bottom:4px}
+.note.do h3{color:var(--ok)}.note.dont h3{color:var(--k-red)}
+.prep{list-style:none;padding:0;margin:0}
+.prep li{margin-bottom:6px}
+.prep label,.check label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:15px}
+.prep input,.check input{margin-top:6px;accent-color:var(--k-pink);width:17px;height:17px;flex:none}
+.prep input:checked+span,.check input:checked+span{color:var(--muted);text-decoration:line-through}
+
+.picks{display:flex;flex-wrap:wrap;gap:10px}
+.pick{display:flex;align-items:center;gap:6px;background:var(--k-pink-soft);color:var(--ink);border-radius:999px;padding:5px 14px;font-size:14px;font-weight:600;box-shadow:0 3px 0 var(--line)}
+.pick:nth-child(odd){transform:rotate(-2deg)}.pick:nth-child(even){transform:rotate(1.5deg)}
+.pick.both{background:var(--k-red);color:var(--k-white)}
+.empty{color:var(--muted);font-size:15px;border:2px dashed var(--line);border-radius:18px;padding:16px;background:var(--surface)}
+.sync{font-size:13px;color:var(--muted);margin-top:12px}
+
+.roulette{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:18px;align-items:center}
+.roulette .wheel{--s:96px}
+.slot{min-height:90px;min-width:0}
+.slot .name{font-family:var(--f-display);font-size:clamp(22px,4.6vw,30px);font-weight:700}
+.slot .zhn{font-family:var(--f-mono);font-size:14px;color:var(--accent)}
+.slot .why{font-size:14px;color:var(--muted);margin-top:4px}
+.slot.spin .name,.slot.spin .zhn{filter:blur(1.5px)}
+.spinning .wheel{animation:spin .6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.foodlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.food{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:center;border-radius:18px;padding:10px 14px 10px 10px;background:var(--surface);border:2px solid var(--line);font-size:14px;min-width:0}
+.food .stk{--s:40px}
+.food b{font-family:var(--f-display);font-size:15px;display:block}
+.food span{font-family:var(--f-mono);font-size:12px;color:var(--accent)}
+.phrase{margin-top:16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:var(--k-mint-soft);border-radius:20px;padding:12px 16px;border:2px dashed var(--k-mint)}
+.phrase b{font-family:var(--f-display);font-size:26px;color:var(--ok)}
+.phrase span{font-size:14px;flex:1 1 220px}
+.bar{height:14px;border-radius:999px;background:var(--line);margin-bottom:16px;overflow:hidden;border:3px solid var(--k-white)}
+.bar i{display:block;height:100%;background:repeating-linear-gradient(45deg,var(--k-pink) 0 10px,var(--k-pink-soft) 10px 20px);width:0;transition:width .3s}
+.check{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px 18px}
+
+footer{margin-top:64px;padding-top:18px;border-top:2px dashed var(--line);font-size:14px;color:var(--muted);display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+footer ul{padding-left:18px;margin:6px 0 0}
+footer > div{flex:1 1 260px;min-width:0}
+
+/* name tags */
+.shots{margin-top:8px;border-radius:14px;background:var(--k-sky-soft);padding:2px 12px}
+.shots summary{cursor:pointer;font-family:var(--f-display);font-weight:700;font-size:14px;padding:6px 0;display:flex;align-items:center;gap:6px;list-style:none;color:var(--ink)}
+.shots summary::-webkit-details-marker{display:none}
+.shots summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+.shots .shc{margin-left:auto;font-family:var(--f-mono);font-size:12px;font-weight:600;background:var(--surface);border-radius:999px;padding:1px 9px;color:var(--muted)}
+.shots .shc.ok{background:var(--k-mint);color:var(--k-ink)}
+.shots ul{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:6px}
+.shots label{display:flex;gap:8px;align-items:flex-start;font-size:14px;cursor:pointer}
+.shots input{width:20px;height:20px;flex:none;margin:1px 0 0;accent-color:var(--k-pink)}
+.shots input:checked+span{color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(0,0,0,.25)}
+.shots .fmt{font-style:normal;font-size:11px;font-weight:700;border-radius:6px;padding:0 6px;margin-right:2px;white-space:nowrap;display:inline-block;text-decoration:none}
+.shots .fmt.h{background:var(--k-blue);color:#fff}.shots .fmt.v{background:var(--k-pink);color:#fff}.shots .fmt.b{background:var(--k-yellow);color:var(--k-ink)}.shots .fmt.t{background:var(--k-mint);color:var(--k-ink)}
+.shots .shw .nm{font-size:11px;margin-left:4px;text-decoration:none;display:inline-block}
+.shotlegend{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:13px;color:var(--muted);margin:10px 0 0}
+.shotlegend .fmt{font-style:normal;font-size:11px;font-weight:700;border-radius:6px;padding:0 6px}.shotlegend .fmt.h{background:var(--k-blue);color:#fff}.shotlegend .fmt.v{background:var(--k-pink);color:#fff}.shotlegend .fmt.t{background:var(--k-mint);color:var(--k-ink)}
+.shotlegend b{font-family:var(--f-display);color:var(--ink)}
+.ptip{margin-top:10px;border-radius:14px;background:var(--k-pink-soft);padding:2px 12px}
+.ptip summary{cursor:pointer;font-family:var(--f-display);font-weight:700;font-size:14px;padding:6px 0;display:flex;align-items:center;gap:6px;list-style:none;color:var(--ink)}
+.ptip summary::-webkit-details-marker{display:none}
+.ptip summary::after{content:"+";margin-left:auto;font-size:18px;line-height:1;transition:transform .2s}
+.ptip[open] summary::after{transform:rotate(45deg)}
+.ptip summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+.ptip dl{margin:0 0 10px;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:14px}
+.ptip dt{font-weight:700;color:var(--muted);white-space:nowrap}
+.ptip dd{margin:0;min-width:0}
+.cdmsg{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:20px;background:var(--k-white);color:var(--k-ink);border-radius:20px 20px 20px 6px;padding:10px 16px;box-shadow:0 4px 0 rgba(59,47,69,.18);transform:rotate(-1.5deg);max-width:100%}
+.cdmsg b{font-family:var(--f-display);font-size:clamp(20px,5vw,26px);color:var(--k-pink);line-height:1.2}
+.cdmsg span{font-size:14px}
+.cdmsg a{font-weight:700;color:var(--k-blue)}
+.cdroad{position:relative;height:30px;margin:14px 0 0;max-width:420px}
+.cdroad::before{content:"";position:absolute;left:0;right:22px;top:50%;border-top:3px dashed rgba(255,255,255,.85)}
+.cdroad .end{position:absolute;right:0;top:50%;transform:translateY(-50%);font-family:var(--f-display);font-weight:700;font-size:12px;background:var(--k-yellow);color:var(--k-ink);border-radius:999px;padding:0 8px}
+.cdroad .pl{position:absolute;top:50%;transform:translate(-50%,-50%);transition:left .6s}
+.cdroad .pl .stk{animation:bob 2.4s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.cdroad .pl .stk{animation:none}}
+.nm{display:inline-block;font-family:var(--f-display);font-weight:700;font-size:.95em;line-height:1.45;padding:0 .55em;border-radius:999px;transform:rotate(-3deg);box-shadow:0 2px 0 rgba(59,47,69,.18);vertical-align:baseline}
+.nm.a{background:var(--k-pink);color:var(--k-white)}
+.nm.b{background:var(--k-yellow);color:var(--k-ink);transform:rotate(3deg)}
+.couple{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-size:22px}
+.couple svg{width:26px;height:26px}
+
+/* exchange rate + converter */
+#rate-note{font-size:13px}
+.fx{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px;margin-top:12px;padding:12px;border-radius:16px;background:var(--k-mint-soft)}
+.fxf{display:grid;gap:2px;flex:1 1 120px;min-width:0;font-size:13px;font-weight:600;color:var(--muted)}
+.fxf input{font:inherit;font-size:20px;font-family:var(--f-mono);padding:8px 12px;border:2px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);width:100%;min-width:0}
+.fxeq{font-size:20px;color:var(--ok);padding-bottom:10px}
+
+/* today mode */
+.todaybar{margin-top:18px;border-radius:20px;padding:14px 16px;background:linear-gradient(135deg,var(--k-pink-soft),var(--k-yellow-soft));border:2px solid var(--k-pink);display:grid;gap:6px}
+.todaybar .tb-k{font-family:var(--f-display);font-weight:700;font-size:13px;color:var(--accent);letter-spacing:.04em}
+.todaybar .tb-row{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;font-size:15px}
+.todaybar .tb-row b{font-family:var(--f-display);font-size:17px}
+.todaybar .tb-sun{font-size:14px;font-weight:600}
+.todaybar .tb-sun.go{color:var(--k-red)}
+.todaybar .tb-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+.todaybar .tb-act button{border:0;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700;background:var(--surface);color:var(--ink);box-shadow:0 2px 0 var(--line)}
+.stop .nowtag{position:absolute;top:-10px;left:14px;font-family:var(--f-display);font-weight:700;font-size:12px;padding:1px 10px;border-radius:999px;z-index:1}
+.stop.now .card{border-color:var(--accent);box-shadow:0 0 0 3px var(--k-pink-soft),0 4px 0 var(--line)}
+.stop.now .nowtag{background:var(--accent);color:var(--k-white)}
+.stop.next .nowtag{background:var(--k-yellow);color:var(--k-ink)}
+.stop.past .card{opacity:.6}
+
+/* taxi + phrase big card */
+.taxi{border:0;background:var(--k-yellow);color:var(--k-ink);border-radius:999px;font-size:12px;font-weight:700;padding:2px 10px}
+.phrases{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:18px 0 6px}
+.phr{display:grid;gap:2px;text-align:left;border:2px solid var(--line);background:var(--surface);border-radius:18px;padding:10px 14px;box-shadow:0 3px 0 var(--line);color:var(--ink)}
+.phr b{font-size:20px;font-weight:600;line-height:1.3}
+.phr span{font-size:13px;color:var(--muted)}
+.phr:active{transform:translateY(2px)}
+#bigcard{position:fixed;inset:0;z-index:60;background:#fffdf8;color:#2b2233;display:grid;align-content:center;justify-items:center;gap:14px;text-align:center;padding:calc(24px + env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px))}
+#bigcard[hidden]{display:none!important}
+#bigcard .bc-hint{font-family:var(--f-display);font-weight:600;font-size:15px;color:#8a7d92;background:#fff0c4;padding:3px 14px;border-radius:999px}
+#bigcard .bc-pre{font-size:clamp(28px,8vw,48px);font-weight:600}
+#bigcard .bc-big{font-size:clamp(44px,13vw,110px);font-weight:700;line-height:1.2;word-break:break-word;max-width:100%}
+#bigcard .bc-th{font-family:var(--f-display);font-size:18px;color:#6b5f73;max-width:32ch}
+#bigcard .bc-close{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:max(14px,env(safe-area-inset-right,0px));border:0;background:#f0605a;color:#fff;font-family:var(--f-display);font-weight:700;border-radius:999px;padding:8px 18px;font-size:15px}
+#bigcard .bc-tap{font-size:13px;color:#a397aa}
+
+/* side section menu */
+section.block,.dayview,#plan{scroll-margin-top:84px}
+.sidenav{position:fixed;right:max(14px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);z-index:20;display:flex;flex-direction:column;gap:4px;background:var(--surface);padding:8px;border-radius:24px;border:2px solid var(--line);box-shadow:0 6px 18px rgba(59,47,69,.16)}
+.sidenav a{position:relative;display:grid;place-items:center;width:42px;height:42px;border-radius:14px;text-decoration:none;color:var(--ink);transition:background .15s,transform .15s}
+.sidenav a svg{width:28px;height:28px}
+.sidenav a:hover{transform:scale(1.08)}
+.sidenav a.on{background:var(--k-pink-soft)}
+.sidenav a.on::after{content:"";position:absolute;left:-6px;top:50%;width:5px;height:18px;margin-top:-9px;border-radius:3px;background:var(--accent)}
+.sidenav .lb{position:absolute;right:52px;white-space:nowrap;background:var(--k-ink);color:var(--k-white);font-family:var(--f-display);font-size:13px;font-weight:600;padding:3px 10px;border-radius:9px;opacity:0;pointer-events:none;transition:opacity .15s}
+.sidenav a:hover .lb,.sidenav a:focus-visible .lb{opacity:1}
+.sidenav hr{border:0;border-top:2px dashed var(--line);margin:2px 4px}
+.fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:21;width:56px;height:56px;border-radius:50%;border:3px solid var(--k-white);background:var(--k-pink);color:var(--k-white);box-shadow:0 6px 16px rgba(59,47,69,.3);display:none;place-items:center;font-size:22px;font-weight:700;transition:transform .2s,opacity .2s}
+.fab svg{width:26px;height:26px}
+.fab.hide{opacity:0;transform:scale(.6);pointer-events:none}
+.navsheet{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:21;background:var(--surface);border:2px solid var(--line);border-radius:22px;padding:8px;box-shadow:0 10px 26px rgba(59,47,69,.25);display:grid;gap:2px;min-width:220px;transform-origin:bottom right;animation:sheetIn .18s ease}
+@keyframes sheetIn{from{opacity:0;transform:scale(.9)}}
+.navsheet a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:14px;text-decoration:none;color:var(--ink);font-family:var(--f-display);font-weight:600;font-size:15px}
+.navsheet a svg{width:28px;height:28px;flex:none}
+.navsheet a.on{background:var(--k-pink-soft)}
+.navsheet hr{border:0;border-top:2px dashed var(--line);margin:4px 6px}
+@media (max-width:1079px){.sidenav{display:none}.fab{display:grid}}
+@media (min-width:1080px){.navsheet{display:none!important}}
+.sunbar span{white-space:nowrap}
+.tags{align-items:center;line-height:1.6}
+.rate input{font-size:16px}
+@media (max-width:640px){
+  .hero .layout{grid-template-columns:1fr}
+  .stickerpile{height:auto;order:-1;display:flex;justify-content:space-between;align-items:center;padding:4px 4px 8px}
+  .stickerpile > span{position:static!important}
+  .stickerpile .stk{position:static;width:52px;height:52px}
+  .scene > span{transform:scale(.72);transform-origin:top left}
+  .card{padding:14px 14px 12px}
+  .card .cstk{position:static;float:left;margin:0 10px 2px 0}
+  .card .cstk .stk{width:40px;height:40px}
+  .card h3{min-height:40px;font-size:17px}
+  .photo{margin:10px 0 4px;max-width:100%;clear:both}
+  .sunbar .s{left:70%}
+  .dayhead h2{font-size:24px}
+  .stop{grid-template-columns:1fr;gap:4px}
+  .stop .when{text-align:left;padding-top:0}
+  .alt{margin-left:0}
+  .roulette{grid-template-columns:1fr}
+  .roulette .wheel{--s:72px}
+  .corner{--s:56px;top:50px}
+  .scene{height:160px}
+}
+@media (prefers-reduced-motion:reduce){
+  .stop{animation:none;opacity:1;transform:none}
+  .heart.pop,.spinning .wheel{animation:none}
+  .stk,.stk:hover{transition:none}
+}
+.hero .wrap{padding-top:calc(56px + env(safe-area-inset-top,0px))}
+body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+</style>
+</head>
+<body>
+<header class="hero">
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="wrap pad">
+    <div class="layout">
+      <div>
+        <span class="kicker">BKK ✈ DLC · 27.12.2026 → 01.01.2027</span>
+        <h1>ต้าเหลียน<span class="zh">大连</span></h1>
+        <div class="sub">ทะเลหน้าหนาว ตึกยุโรป และปีใหม่ของเราสองคน</div>
+        <div class="couple" aria-label="Jay และ Aom"><span class="nm a">Jay</span><svg viewBox="0 0 100 100" aria-hidden="true"><path class="f-pink" d="M50 88 C8 60 12 22 36 22 C45 22 50 30 50 34 C50 30 55 22 64 22 C88 22 92 60 50 88Z" stroke="#fff" stroke-width="6"/></svg><span class="nm b">Aom</span></div>
+        <p class="lede">ทริปชิล วันละ 3–4 ที่ เน้นมุมถ่ายรูป คาเฟ่ และชอปปิง แบบคุมงบ กดหัวใจที่ที่อยากไปได้เลย <span class="nm a">Jay</span> กับ <span class="nm b">Aom</span> เห็นหัวใจของกันและกัน</p>
+        <div class="prefs" aria-label="สไตล์ทริป"><span>งบประหยัด</span><span>ชิล ๆ</span><span>ถ่ายรูปสวย</span><span>คาเฟ่ ชอปปิง</span><span>ไม่เผ็ด</span><span>ไม่กินหอยเม่น</span></div>
+        <div class="cdmsg" id="cd-msg" aria-live="polite"><b>อีกไม่กี่วันได้ไปต้าเหลียน!</b></div>
+        <div class="cdroad" id="cd-road" aria-hidden="true"><span class="pl" id="cd-pl"></span><span class="end">DLC</span></div>
+        <div class="count" id="cd-box">
+          <div><b id="cd-d">--</b><span>วัน</span></div>
+          <div><b id="cd-h">--</b><span>ชั่วโมง</span></div>
+          <div><b id="cd-m">--</b><span>นาที</span></div>
+          <div><b id="cd-s">--</b><span>วินาที</span></div>
+        </div>
+        <div class="cta">
+          <button class="btn pink" id="go">ดูแผนเที่ยว</button>
+          <button class="btn white" id="go-budget">ดูงบ</button>
+          <button class="btn yellow" id="go-food">วันนี้กินอะไรดี</button>
+        </div>
+        <div class="facts">
+          <span><b>−4–3°C</b>ลมแรง หนาวกว่าตัวเลข</span>
+          <span><b>~16:35</b>พระอาทิตย์ตก</span>
+          <span><b>~17,500฿</b>งบ 2 คน</span>
+        </div>
+      </div>
+      <div class="stickerpile" id="pile" aria-hidden="true"></div>
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1200 28" preserveAspectRatio="none" aria-hidden="true"><path d="M0 28 V14 Q50 0 100 14 T200 14 T300 14 T400 14 T500 14 T600 14 T700 14 T800 14 T900 14 T1000 14 T1100 14 T1200 14 V28Z"/></svg>
+</header>
+
+<div class="picker pad" id="plan">
+  <div class="wrap"><div class="tickets" role="tablist" aria-label="เลือกวัน" id="tickets"></div></div>
+</div>
+
+<main class="wrap pad">
+  <section class="dayview" id="dayview" role="tabpanel" aria-live="polite"></section>
+  <p class="shotlegend"><b>ช็อตสำหรับ YouTube</b><span id="shot-total"></span><span><em class="fmt h">แนวนอน</em> วล็อก</span><span><em class="fmt v">แนวตั้ง</em> Shorts</span><span><em class="fmt t">พูดหน้ากล้อง</em></span></p>
+
+  <section class="block" id="budget-sec">
+    <span class="corner" data-stk="suitcase" data-r="8" aria-hidden="true"></span>
+    <span class="tape">งบ 2 คน · ไม่รวมตั๋วเครื่องบิน</span>
+    <h2>งบแบบประหยัด</h2>
+    <p class="sub">ค่าประมาณจากราคาในคลิปและราคาทั่วไปของต้าเหลียน แก้อัตราแลกเปลี่ยนด้านล่างได้ ตัวเลขเงินบาทจะคำนวณใหม่ทันที</p>
+    <div class="panel">
+      <div class="btotal"><b id="b-thb">--</b><span id="b-cny">--</span></div>
+      <div class="stack" id="b-stack" aria-hidden="true"></div>
+      <div class="brows" id="b-rows"></div>
+      <div class="rate"><label for="rate">1 หยวน =</label><input id="rate" type="number" step="0.01" min="1" max="10" value="5"><span>บาท</span><span id="rate-note">ค่าประมาณ</span><button type="button" class="copy" id="rate-live" hidden>ใช้เรตล่าสุด</button></div>
+      <div class="fx" aria-label="แปลงเงินหยวนเป็นบาท">
+        <label class="fxf"><span>หยวน ¥</span><input id="fx-cny" type="number" inputmode="decimal" min="0" step="any" placeholder="เช่น 58"></label>
+        <span class="fxeq" aria-hidden="true">⇄</span>
+        <label class="fxf"><span>บาท ฿</span><input id="fx-thb" type="number" inputmode="decimal" min="0" step="any" placeholder="เช่น 300"></label>
+      </div>
+      <div class="saves"><b>ที่ตัดออกเพื่อคุมงบ</b><ul>
+        <li>สวนสัตว์ทะเลเหล่าหู่ทาน และกระเช้าข้ามทะเล ค่าตั๋วค่อนข้างสูง</li>
+        <li>เปลี่ยนจากโรงแรม Atour เป็นเครือราคากลาง เช่น 全季 (Ji Hotel) หรือ 汉庭 ในย่านจงซาน</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section class="block" id="prep-sec">
+    <span class="corner" data-stk="plane" data-r="-10" aria-hidden="true"></span>
+    <span class="tape">ไทม์ไลน์ก่อนบิน 27 ธ.ค.</span>
+    <h2>ต้องทำอะไรเมื่อไหร่</h2>
+    <p class="sub">เหลือเวลาราว 5 สัปดาห์ ติ๊กได้ จำไว้ในเครื่องนี้</p>
+    <div class="grid4">
+      <div class="note"><h3>ภายในสิ้นเดือน พ.ย.</h3><ul class="prep">
+        <li><label><input type="checkbox" id="t1"><span>จองโรงแรมย่านจงซาน (ช่วงปีใหม่ห้องเต็มเร็ว)</span></label></li>
+        <li><label><input type="checkbox" id="t2"><span>ซื้อประกันการเดินทาง</span></label></li>
+        <li><label><input type="checkbox" id="t3"><span>เช็กอายุพาสปอร์ต และเช็กกับสถานทูตว่าฟรีวีซ่ายังใช้ได้ (บางแหล่งบอกว่ามาตรการมีถึง 31 ธ.ค. 2026 แต่ยังยืนยันไม่ได้)</span></label></li>
+        <li><label><input type="checkbox" id="t4"><span>สมัคร Alipay และผูกบัตร</span></label></li></ul></div>
+      <div class="note"><h3>ต้น ธ.ค.</h3><ul class="prep">
+        <li><label><input type="checkbox" id="t5"><span>เซฟคาเฟ่และมุมถ่ายรูปที่อยากไปจาก 小红书</span></label></li>
+        <li><label><input type="checkbox" id="t6"><span>แจ้งธนาคารว่าจะใช้บัตรที่จีน</span></label></li>
+        <li><label><input type="checkbox" id="t7"><span>ซื้อ eSIM หรือแพ็กโรมมิ่ง</span></label></li></ul></div>
+      <div class="note"><h3>2 สัปดาห์ก่อน (~13 ธ.ค.)</h3><ul class="prep">
+        <li><label><input type="checkbox" id="t8"><span>ยืนยันการจองทั้งหมด เซฟไว้ในเครื่องแบบออฟไลน์</span></label></li>
+        <li><label><input type="checkbox" id="t9"><span>ลองจ่ายเงินด้วย Alipay สักครั้ง</span></label></li>
+        <li><label><input type="checkbox" id="t10"><span>เช็กประกาศงานเคานต์ดาวน์ตงกั่ง</span></label></li></ul></div>
+      <div class="note"><h3>สัปดาห์สุดท้าย</h3><ul class="prep">
+        <li><label><input type="checkbox" id="t11"><span>ดูพยากรณ์อากาศ เลือกวันแดดดีไว้เที่ยวซิงไห่</span></label></li>
+        <li><label><input type="checkbox" id="t12"><span>จัดกระเป๋าตามเช็กลิสต์ด้านล่าง</span></label></li>
+        <li><label><input type="checkbox" id="t13"><span>เช็กอินออนไลน์ 24 ชั่วโมงก่อนบิน</span></label></li></ul></div>
+    </div>
+  </section>
+
+  <section class="block" id="picks-sec">
+    <span class="corner" data-stk="heart" data-r="12" aria-hidden="true"></span>
+    <span class="tape">ที่ที่เราอยากไป</span>
+    <h2>หัวใจของเราสองคน</h2>
+    <p class="sub">กดหัวใจที่การ์ดสถานที่ ที่นี่จะรวมทุกที่ที่เราสองคนกด ถ้า Jay กับ Aom กดตรงกัน ป้ายจะเป็นสีแดง หัวใจซิงค์กันผ่านอินเทอร์เน็ต</p>
+    <div class="picks" id="picks"></div>
+    <div class="sync" id="sync">กำลังเชื่อมต่อ...</div>
+  </section>
+
+  <section class="block" id="food-sec">
+    <span class="corner" data-stk="bowl" data-r="-8" aria-hidden="true"></span>
+    <span class="tape">มื้อเย็น · ไม่เผ็ด</span>
+    <h2>วันนี้กินอะไรดี</h2>
+    <p class="sub">ตัดสินใจไม่ได้ก็ให้หน้านี้สุ่มให้ ทุกเมนูไม่เผ็ดและไม่มีหอยเม่น</p>
+    <div class="panel roulette" id="roul">
+      <span class="wheel" data-stk="ferris" data-r="0" aria-hidden="true"></span>
+      <div class="slot" id="slot" aria-live="polite">
+        <div class="name">กดสุ่มได้เลย</div>
+        <div class="zhn">大连美食</div>
+        <div class="why">สุ่มจาก 7 เมนู</div>
+      </div>
+      <button class="btn pink" id="spin">สุ่มมื้อเย็น</button>
+    </div>
+    <div class="foodlist" id="foodlist"></div>
+    <div class="phrase"><b>不要辣</b><span>อ่านว่า "ปู้ เย่า ล่า" แปลว่าไม่เอาเผ็ด บอกตอนสั่งทุกครั้ง โดยเฉพาะร้านเกาหลีและหม้อไฟ (ให้เลือกน้ำซุปใส 清汤)</span><button class="copy" data-copy="不要辣">คัดลอก</button></div>
+  </section>
+
+  <section class="block" id="album-sec">
+    <span class="corner" data-stk="camera" data-r="8" aria-hidden="true"></span>
+    <span class="tape">อัลบั้มทริป</span>
+    <h2>ไดอารี่รูปของเรา</h2>
+    <p class="sub">ถ่ายแล้วอัปโหลดเก็บไว้แยกตามวัน Jay กับ Aom เห็นรูปกันทันที กลับบ้านแล้วเปิดดูเป็นไดอารี่ทริปได้เลย</p>
+    <form class="panel aform" id="a-form" autocomplete="off">
+      <div class="xrow">
+        <label for="a-day">วันไหน</label>
+        <select id="a-day" name="day"></select>
+      </div>
+      <div class="xrow">
+        <label for="a-cap">คำบรรยาย (ถ้ามี)</label>
+        <input id="a-cap" name="cap" type="text" maxlength="120" placeholder="เช่น นกนางนวลเยอะมาก">
+      </div>
+      <div class="xactions">
+        <label class="btn pink afile"><input id="a-file" type="file" accept="image/*" multiple>เลือกรูปแล้วอัปโหลด</label>
+        <span class="xmsg" id="a-msg" aria-live="polite"></span>
+      </div>
+    </form>
+    <div class="achips" id="a-chips" role="tablist" aria-label="กรองตามวัน"></div>
+    <div id="a-book"></div>
+  </section>
+  <section class="block" id="expense-sec">
+    <span class="corner" data-stk="bag" data-r="8" aria-hidden="true"></span>
+    <span class="tape">ใช้ระหว่างทริป</span>
+    <h2>บันทึกค่าใช้จ่าย</h2>
+    <p class="sub">Jay กับ Aom เพิ่มจากมือถือของตัวเองได้ ยอดซิงค์กันอัตโนมัติ และคำนวณให้ว่าใครต้องโอนให้ใครตอนจบทริป (หารครึ่ง)</p>
+    <div class="panel">
+      <div class="xsum" id="x-sum"></div>
+      <div class="stack" id="x-bar" aria-hidden="true"></div>
+      <div class="xsettle" id="x-settle"></div>
+    </div>
+    <form class="panel xform" id="x-form" autocomplete="off">
+      <div class="xrow">
+        <label for="x-amt">จำนวน (หยวน)</label>
+        <input id="x-amt" name="amt" type="number" inputmode="decimal" step="0.5" min="0.5" max="99999" required placeholder="เช่น 58">
+      </div>
+      <div class="xrow">
+        <label for="x-note">จ่ายค่าอะไร</label>
+        <input id="x-note" name="note" type="text" maxlength="80" placeholder="เช่น แท็กซี่ไปซิงไห่">
+      </div>
+      <div class="xrow">
+        <label for="x-cat">หมวด</label>
+        <select id="x-cat" name="cat">
+          <option value="food">อาหาร</option>
+          <option value="transport">เดินทาง</option>
+          <option value="fun">กิจกรรมและคาเฟ่</option>
+          <option value="shop">ชอปปิงและของฝาก</option>
+          <option value="stay">ที่พัก</option>
+        </select>
+      </div>
+      <div class="xrow">
+        <span class="xlbl">ใครจ่าย</span>
+        <div class="xwho" role="radiogroup" aria-label="ใครจ่าย">
+          <label><input type="radio" name="paid" id="x-paid-a" value="a" checked><span>Jay</span></label>
+          <label><input type="radio" name="paid" id="x-paid-b" value="b"><span>Aom</span></label>
+        </div>
+      </div>
+      <div class="xrow">
+        <label for="x-date">วันที่</label>
+        <select id="x-date" name="date"></select>
+      </div>
+      <div class="xactions"><button class="btn pink" type="submit" id="x-add">เพิ่มรายการ</button><span class="xmsg" id="x-msg" aria-live="polite"></span></div>
+    </form>
+    <ul class="xlist" id="x-list"></ul>
+  </section>
+
+  <section class="block" id="ideas-sec">
+    <span class="corner" data-stk="star" data-r="-8" aria-hidden="true"></span>
+    <span class="tape">กระดานไอเดีย</span>
+    <h2>ที่อยากไปเพิ่ม</h2>
+    <p class="sub">เจอคาเฟ่ ร้านอาหาร หรือมุมถ่ายรูปใน 小红书 หรือ TikTok ก็แปะไว้ตรงนี้ ทั้งคู่เห็นกัน แล้วค่อยบอก Claude ให้จัดลงแผนรายวัน</p>
+    <form class="panel iform" id="i-form" autocomplete="off">
+      <div class="xrow">
+        <label for="i-body">ไอเดีย</label>
+        <input id="i-body" name="body" type="text" maxlength="200" required placeholder="เช่น คาเฟ่วิวทะเลแถวซิงไห่">
+      </div>
+      <div class="xrow">
+        <label for="i-link">ลิงก์ (ถ้ามี)</label>
+        <input id="i-link" name="link" type="url" inputmode="url" maxlength="300" placeholder="https://...">
+      </div>
+      <div class="xactions"><button class="btn yellow" type="submit" id="i-add">แปะไอเดีย</button><span class="xmsg" id="i-msg" aria-live="polite"></span></div>
+    </form>
+    <ul class="ilist" id="i-list"></ul>
+  </section>
+
+  <section class="block" id="tips-sec">
+    <span class="corner" data-stk="snow" data-r="10" aria-hidden="true"></span>
+    <span class="tape">มารยาทและข้อควรรู้</span>
+    <h2>ทำและไม่ควรทำในจีน</h2>
+    <p class="sub" style="margin-bottom:0">ประโยคใช้บ่อย แตะแล้วจะขึ้นตัวหนังสือจีนเต็มจอ ยื่นให้คนจีนอ่านได้เลย</p>
+    <div class="phrases" id="phrases"></div>
+    <div class="grid4" style="margin-top:22px">
+      <div class="note do"><h3>ควรทำ</h3><ul>
+        <li>พกพาสปอร์ตตลอด โรงแรมและสถานที่ท่องเที่ยวหลายที่ต้องใช้ตอนซื้อตั๋ว</li>
+        <li>จ่ายเงินด้วย Alipay หรือ WeChat Pay ร้านเล็กบางร้านไม่รับบัตร</li>
+        <li>พกทิชชูเอง ห้องน้ำสาธารณะส่วนใหญ่ไม่มีให้</li>
+        <li>ดื่มน้ำขวดหรือน้ำต้ม ไม่ดื่มน้ำก๊อก</li>
+        <li>ขออนุญาตก่อนถ่ายรูปคนแปลกหน้า</li></ul></div>
+      <div class="note dont"><h3>ไม่ควรทำ</h3><ul>
+        <li>ไม่ต้องให้ทิป ที่จีนไม่มีธรรมเนียมนี้</li>
+        <li>ไม่ปักตะเกียบตั้งไว้ในชามข้าว</li>
+        <li>ไม่ต่อราคาในห้างหรือร้านที่ติดป้ายราคา ต่อได้เฉพาะตลาด</li>
+        <li>ไม่พูดเรื่องการเมืองกับคนท้องถิ่น</li></ul></div>
+      <div class="note"><h3>ความปลอดภัย</h3><ul>
+        <li>ที่สนามบินไม่ขึ้นรถที่มาเรียกลูกค้าเอง ใช้คิวแท็กซี่ทางการหรือ DiDi</li>
+        <li>เก็บใบเสร็จแท็กซี่ไว้ เผื่อลืมของในรถ</li>
+        <li>ระวังพื้นเป็นน้ำแข็งลื่น โดยเฉพาะทางลาดย่านหนานซาน</li>
+        <li>จดเบอร์ฉุกเฉิน ตำรวจ 110 รถพยาบาล 120</li></ul></div>
+      <div class="note"><h3>แอปที่ต้องมี</h3><ul>
+        <li>Alipay หรือ WeChat Pay ผูกบัตรไทยได้</li>
+        <li>Amap (高德地图) ดูแผนที่ และ DiDi เรียกรถ</li>
+        <li>VPN หรือซิมโรมมิ่ง เพราะ LINE, Google และ IG ใช้ไม่ได้</li>
+        <li>小红书 หาคาเฟ่และมุมถ่ายรูป</li></ul></div>
+      <div class="note"><h3>จากคนที่ไปมาแล้ว</h3><ul>
+        <li>ฟ้ามืดราว 16:40 น. จุดชมพระอาทิตย์ตกต้องไปก่อนบ่ายสามครึ่ง</li>
+        <li>แท็กซี่ในเมืองราว 20 หยวนต่อเที่ยว</li>
+        <li>วันมีแดดกับวันครึ้มสวยต่างกันมาก ให้สลับวันที่ 31 ไปวันที่แดดดีที่สุด</li>
+        <li>ใส่เสื้อสีแดงหรือขาวไปทะเลหน้าหนาว ถ่ายรูปสวยมาก</li>
+        <li>จากสนามบินนั่งรถไฟใต้ดิน 5 หยวน ราวครึ่งชั่วโมง ในเมืองครั้งละ 2 หยวน ถูกกว่าแท็กซี่มาก</li>
+        <li>เช็กบิลก่อนสแกนจ่ายทุกครั้ง คนใน TikTok โดนเก็บเกินไป 140 หยวนที่ร้านอาหารวันกลับ</li>
+        <li>ร้านหม่าล่าให้สั่งหม้อแบ่งสองช่อง (鸳鸯锅) แล้วกินฝั่งน้ำซุปใส</li></ul></div>
+    </div>
+  </section>
+
+  <section class="block" id="pack-sec">
+    <span class="corner" data-stk="camera" data-r="-6" aria-hidden="true"></span>
+    <span class="tape">เช็กลิสต์</span>
+    <h2>ของที่ต้องเตรียม</h2>
+    <p class="sub">ติ๊กแล้วจะจำไว้ในเบราว์เซอร์เครื่องนี้เท่านั้น</p>
+    <div class="bar"><i id="bar"></i></div>
+    <ul class="check" id="check"></ul>
+  </section>
+
+  <footer>
+    <span data-stk="star" data-r="-8" style="--s:48px" aria-hidden="true"></span>
+    <div>
+      <b>ที่มา</b>
+      <ul>
+        <li>คลิป 1 · Brinkkty · <a href="https://www.youtube.com/watch?v=_m7IEdghQu4" target="_blank" rel="noopener">เที่ยวจีนคนเดียว..ต้าเหลียน</a></li>
+        <li>คลิป 2 · GIGAJAY · <a href="https://www.youtube.com/watch?v=wgNu9nGk4Oo" target="_blank" rel="noopener">ต้าเหลียน เมืองสุดชิลริมทะเล ตึกยุโรป</a></li>
+        <li>TikTok · @bowaphii · <a href="https://www.tiktok.com/@bowaphii/photo/7634971009648561429" target="_blank" rel="noopener">รวมค่าใช้จ่ายต้าเหลียน 6 วัน 5 คืน</a> (Jay แปะไว้ในกระดานไอเดีย)</li>
+        <li>รีวิวคาเฟ่ · "8 ร้านเด็ดต้าเหลียน" (รูปที่ Jay ส่งมา)</li>
+        <li>TikTok 2 · @nirinya.p · <a href="https://www.tiktok.com/@nirinya.p/photo/7703542627613953301" target="_blank" rel="noopener">แพลนเที่ยว Dalian 4 วัน 3 คืน</a> (Jay แปะไว้ในกระดานไอเดีย)</li>
+        <li>คลิป 3 · Pongphat Naegkhunthod (ที่ Aom ส่งมา) · <a href="https://www.youtube.com/watch?v=MY4QrLp3SAs" target="_blank" rel="noopener">วล็อกต้าเหลียนหน้าหนาว ธ.ค. 2025</a></li>
+        <li>ภาพถ่ายสถานที่จาก Wikimedia Commons ใช้ตามสัญญาอนุญาต CC ที่ระบุใต้แต่ละภาพ ภาพย่อขนาดเพื่อแสดงผล</li>
+        <li>ภาพตัวอย่างอาหารและวิวย่านจงซานจาก Pixabay ใช้ตาม Pixabay Content License</li>
+        <li>ราคาและเวลาเปิดปิดเป็นค่าประมาณ ควรเช็กอีกครั้งก่อนไป</li>
+      </ul>
+    </div>
+  </footer>
+</main>
+
+<script src="vendor/supabase.js"></script>
+<script>
+(function(){
+/* ---------- cartoon stickers (viewBox 0 0 100 100) ---------- */
+var FACE='<circle class="f-ink" cx="0" cy="0" r="0"/>';
+function face(x,y,s){s=s||1;return '<g transform="translate('+x+' '+y+') scale('+s+')"><circle class="f-ink" cx="-7" cy="0" r="2.6"/><circle class="f-ink" cx="7" cy="0" r="2.6"/><path class="s-ink" stroke-width="2.4" d="M-4 4 Q0 8 4 4"/><circle class="f-pink" cx="-12" cy="5" r="3.2" opacity=".8"/><circle class="f-pink" cx="12" cy="5" r="3.2" opacity=".8"/></g>';}
+var SVG={
+ plane:'<path class="f-sky" d="M18 30 L10 14 L22 14 L36 30Z"/><path class="f-white" d="M8 48 Q8 34 24 34 L72 34 Q94 34 94 46 Q94 58 72 58 L24 58 Q8 58 8 48Z"/><path class="f-pink" d="M8 48 Q8 54 14 57 L72 57 Q90 57 93 50 L8 50Z"/><path class="f-blue" d="M40 52 L60 52 L48 84 L36 84Z"/><path class="f-sky" d="M82 38 Q91 40 92 45 L82 45Z"/><circle class="f-sky" cx="48" cy="43" r="3.4"/><circle class="f-sky" cx="58" cy="43" r="3.4"/><circle class="f-sky" cx="68" cy="43" r="3.4"/>',
+ suitcase:'<path class="s-ink" stroke-width="5" d="M38 26 V16 H62 V26"/><rect class="f-yellow" x="16" y="24" width="68" height="62" rx="12"/><rect class="f-orange" x="28" y="24" width="7" height="62"/><rect class="f-orange" x="65" y="24" width="7" height="62"/><circle class="f-pink" cx="50" cy="44" r="8"/><rect class="f-sky" x="40" y="62" width="20" height="13" rx="3" transform="rotate(-8 50 68)"/><circle class="f-ink" cx="28" cy="91" r="5"/><circle class="f-ink" cx="72" cy="91" r="5"/>',
+ camera:'<rect class="f-pink" x="30" y="20" width="24" height="14" rx="4"/><rect class="f-pink" x="10" y="28" width="80" height="56" rx="14"/><circle class="f-white" cx="50" cy="56" r="20"/><circle class="f-blue" cx="50" cy="56" r="13"/><circle class="f-white" cx="45" cy="51" r="4"/><rect class="f-yellow" x="70" y="35" width="12" height="8" rx="3"/><circle class="f-white" cx="22" cy="38" r="3"/>',
+ tram:'<path class="s-ink" stroke-width="3" d="M50 18 L40 4 M50 18 L60 4 M36 4 H64"/><rect class="f-cream" x="24" y="14" width="52" height="10" rx="4"/><rect class="f-red" x="12" y="22" width="76" height="56" rx="14"/><rect class="f-cream" x="20" y="30" width="17" height="18" rx="4"/><rect class="f-cream" x="41.5" y="30" width="17" height="18" rx="4"/><rect class="f-cream" x="63" y="30" width="17" height="18" rx="4"/><rect class="f-yellow" x="12" y="56" width="76" height="6"/>'+face(50,68,.9)+'<circle class="f-ink" cx="28" cy="84" r="7"/><circle class="f-ink" cx="72" cy="84" r="7"/><circle class="f-white" cx="28" cy="84" r="2.5"/><circle class="f-white" cx="72" cy="84" r="2.5"/>',
+ building:'<rect class="f-cream" x="14" y="44" width="72" height="46" rx="4"/><path class="f-blue" d="M30 46 Q50 6 70 46Z"/><rect class="f-ink" x="48.5" y="6" width="3" height="16"/><circle class="f-yellow" cx="50" cy="6" r="4"/><rect class="f-pink" x="10" y="40" width="80" height="7" rx="3"/><path class="f-sky" d="M22 60 a6 6 0 0 1 12 0 V72 H22Z"/><path class="f-sky" d="M66 60 a6 6 0 0 1 12 0 V72 H66Z"/><path class="f-brown" d="M42 90 V66 a8 8 0 0 1 16 0 V90Z"/><circle class="f-yellow" cx="18" cy="44" r="2.4"/><circle class="f-yellow" cx="34" cy="44" r="2.4"/><circle class="f-yellow" cx="50" cy="44" r="2.4"/><circle class="f-yellow" cx="66" cy="44" r="2.4"/><circle class="f-yellow" cx="82" cy="44" r="2.4"/>',
+ ferris:'<path class="s-ink" stroke-width="4" d="M50 46 L30 94 M50 46 L70 94 M24 94 H76"/><circle class="s-pink" stroke-width="5" cx="50" cy="46" r="32"/><path class="s-pink" stroke-width="2.5" d="M50 14 V78 M18 46 H82 M27 23 L73 69 M73 23 L27 69"/><circle class="f-yellow" cx="50" cy="14" r="7"/><circle class="f-sky" cx="82" cy="46" r="7"/><circle class="f-mint" cx="50" cy="78" r="7"/><circle class="f-orange" cx="18" cy="46" r="7"/><circle class="f-pink" cx="73" cy="23" r="6"/><circle class="f-blue" cx="27" cy="69" r="6"/><circle class="f-red" cx="73" cy="69" r="6"/><circle class="f-yellow" cx="27" cy="23" r="6"/><circle class="f-white" cx="50" cy="46" r="7"/>',
+ fan:'<path class="f-red" d="M50 82 L8 40 A60 60 0 0 1 92 40Z"/><path class="s-white" stroke-width="2" d="M50 82 L8 40 M50 82 L22 26 M50 82 L40 20 M50 82 L60 20 M50 82 L78 26 M50 82 L92 40"/><circle class="f-pink" cx="36" cy="38" r="6"/><circle class="f-yellow" cx="36" cy="38" r="2.5"/><circle class="f-pink" cx="62" cy="34" r="5"/><circle class="f-yellow" cx="62" cy="34" r="2"/><rect class="f-brown" x="46" y="78" width="8" height="18" rx="3"/><circle class="f-yellow" cx="50" cy="96" r="3"/>',
+ cup:'<path class="s-ink" stroke-width="3" d="M40 22 q-6 -8 0 -14 M54 22 q-6 -8 0 -14"/><path class="f-sky" d="M18 34 H74 L68 82 Q66 90 58 90 H34 Q26 90 24 82Z"/><path class="s-ink" stroke-width="5" d="M74 44 Q90 44 88 58 Q86 70 70 68"/><ellipse class="f-brown" cx="46" cy="34" rx="28" ry="7"/><path class="f-cream" d="M46 40 C40 33 34 36 38 31 C41 28 45 30 46 32 C47 30 51 28 54 31 C58 36 52 33 46 40Z"/>'+face(46,62,.85),
+ heart:'<path class="f-pink" d="M50 88 C8 60 12 22 36 22 C45 22 50 30 50 34 C50 30 55 22 64 22 C88 22 92 60 50 88Z"/><circle class="f-white" cx="34" cy="36" r="5" opacity=".8"/>'+face(50,52,.9),
+ star:'<path class="f-yellow" d="M50 8 L61 36 L92 38 L68 58 L76 90 L50 72 L24 90 L32 58 L8 38 L39 36Z"/>'+face(50,52,.8),
+ snow:'<g class="s-blue" stroke-width="6"><path d="M50 10 V90 M15 30 L85 70 M85 30 L15 70"/></g><g class="s-blue" stroke-width="4"><path d="M40 16 L50 26 L60 16 M40 84 L50 74 L60 84 M18 44 L30 38 L24 26 M82 56 L70 62 L76 74 M18 56 L30 62 L24 74 M82 44 L70 38 L76 26"/></g><circle class="f-white" cx="50" cy="50" r="12"/>'+face(50,50,.6),
+ fish:'<path class="f-orange" d="M14 50 Q40 18 70 50 Q40 82 14 50Z"/><path class="f-orange" d="M68 50 L92 32 L88 50 L92 68Z"/><path class="s-white" stroke-width="3" d="M36 34 Q44 50 36 66"/><circle class="f-ink" cx="26" cy="46" r="3"/><circle class="f-pink" cx="28" cy="56" r="3" opacity=".8"/>',
+ bowl:'<path class="s-ink" stroke-width="3" d="M38 26 q-6 -8 0 -14 M52 26 q-6 -8 0 -14 M66 26 q-6 -8 0 -14"/><path class="s-ink" stroke-width="4" d="M62 8 L84 40 M70 6 L90 36"/><path class="f-cream" d="M14 44 H86 Q86 64 70 72 L66 84 H34 L30 72 Q14 64 14 44Z"/><path class="f-pink" d="M14 44 H86 Q86 52 82 58 H18 Q14 52 14 44Z"/><ellipse class="f-yellow" cx="50" cy="44" rx="36" ry="7"/>'+face(50,66,.8),
+ firework:'<g stroke-width="5" stroke-linecap="round"><path class="s-pink" d="M50 50 L50 10 M50 50 L50 90"/><path class="s-blue" d="M50 50 L10 50 M50 50 L90 50"/><path style="stroke:var(--k-yellow)" d="M50 50 L22 22 M50 50 L78 78"/><path style="stroke:var(--k-mint)" d="M50 50 L78 22 M50 50 L22 78"/></g><circle class="f-yellow" cx="50" cy="10" r="5"/><circle class="f-pink" cx="90" cy="50" r="5"/><circle class="f-mint" cx="22" cy="78" r="5"/><circle class="f-sky" cx="78" cy="22" r="5"/><circle class="f-white" cx="50" cy="50" r="8"/>',
+ gull:'<path class="f-white" d="M10 52 Q30 30 50 50 Q70 30 90 52 Q70 44 50 60 Q30 44 10 52Z"/><path class="s-ink" stroke-width="3" d="M10 52 Q30 30 50 50 Q70 30 90 52"/><path class="f-orange" d="M50 56 L58 60 L50 62Z"/>',
+ deer:'<path class="s-ink" stroke-width="4" d="M36 30 L28 10 M30 18 L20 14 M64 30 L72 10 M70 18 L80 14"/><ellipse class="f-brown" cx="50" cy="48" rx="24" ry="22"/><ellipse class="f-brown" cx="22" cy="36" rx="10" ry="6"/><ellipse class="f-brown" cx="78" cy="36" rx="10" ry="6"/><ellipse class="f-cream" cx="50" cy="60" rx="14" ry="10"/><circle class="f-ink" cx="50" cy="56" r="4"/><circle class="f-ink" cx="40" cy="44" r="3"/><circle class="f-ink" cx="60" cy="44" r="3"/><circle class="f-pink" cx="34" cy="52" r="3.4" opacity=".8"/><circle class="f-pink" cx="66" cy="52" r="3.4" opacity=".8"/><circle class="f-cream" cx="36" cy="32" r="2.6"/><circle class="f-cream" cx="62" cy="30" r="2.2"/>',
+ bag:'<path class="s-ink" stroke-width="4" d="M36 34 V24 a14 14 0 0 1 28 0 V34"/><path class="f-mint" d="M18 32 H82 L76 90 H24Z"/><rect class="f-pink" x="18" y="32" width="64" height="10"/>'+face(50,64,.9),
+ pin:'<path class="f-red" d="M50 92 C30 64 20 52 20 38 a30 30 0 0 1 60 0 C80 52 70 64 50 92Z"/><circle class="f-white" cx="50" cy="38" r="12"/><circle class="f-pink" cx="50" cy="38" r="5"/>',
+ pizza:'<path class="f-yellow" d="M14 22 Q50 8 86 22 L50 92Z"/><path class="f-orange" d="M14 22 Q50 8 86 22 L82 30 Q50 18 18 30Z"/><circle class="f-red" cx="40" cy="38" r="6"/><circle class="f-red" cx="60" cy="42" r="5"/><circle class="f-red" cx="50" cy="60" r="5"/>'
+};
+function stk(name,size,rot,cls){return '<span class="stk '+(cls||"")+'" style="--s:'+size+'px;--r:'+(rot||0)+'deg" aria-hidden="true"><svg viewBox="0 0 100 100">'+SVG[name]+'</svg></span>';}
+function icon(name){return '<svg viewBox="0 0 100 100" aria-hidden="true">'+SVG[name]+'</svg>';}
+document.querySelectorAll("[data-stk]").forEach(function(el){el.innerHTML=stk(el.dataset.stk,0,el.dataset.r).replace('--s:0px;','');var inner=el.firstChild;el.replaceWith(inner);if(el.className)inner.classList.add.apply(inner.classList,el.className.split(" ").filter(Boolean));if(el.getAttribute("style"))inner.setAttribute("style",inner.getAttribute("style")+";"+el.getAttribute("style"));});
+document.getElementById("pile").innerHTML=
+ '<span style="position:absolute;left:4%;top:2%">'+stk("plane",118,-12,"bob")+'</span>'+
+ '<span style="position:absolute;right:2%;top:30%">'+stk("suitcase",96,8,"bob2")+'</span>'+
+ '<span style="position:absolute;left:0;bottom:4%">'+stk("camera",86,-8)+'</span>'+
+ '<span style="position:absolute;left:44%;bottom:0">'+stk("tram",92,6,"bob")+'</span>'+
+ '<span style="position:absolute;left:44%;top:10%">'+stk("heart",48,14,"bob2")+'</span>'+
+ '<span style="position:absolute;right:6%;top:0">'+stk("snow",44,0)+'</span>';
+
+/* ---------- data ---------- */
+var DAYS=[
+ {id:"d28",d:"28 ธ.ค.",t:"ถึงแล้ว",ic:"plane",title:"ถึงต้าเหลียน เดินเล่นเบา ๆ",sub:"วันแรกไม่รีบ เที่ยวใกล้ที่พัก ตึกเก่าเปิดไฟสวยตอนค่ำ",cost:"~250 หยวน",tr:"สนามบินเข้าเมืองนั่งแท็กซี่หรือ DiDi ราว 30 นาที ~50 หยวน ในย่านจงซานเดินได้",
+  scene:{bg:"linear-gradient(180deg,#5a5fc0 0%,#9a8fe0 60%,#ffc6a8 100%)",label:"Hello Dalian!",st:[["plane",84,-14,"8%","10%"],["building",120,0,"38%","22%"],["star",40,10,"78%","12%"],["star",30,-10,"88%","48%"],["suitcase",70,10,"74%","46%"]]},
+  stops:[
+   {id:"hotel",st:"suitcase",w:"14:00",h:"เช็กอินที่พัก Ganghui (国泰港汇中心) ✓ จองแล้ว",p:"พัก 4 คืน 28 ธ.ค.–1 ม.ค. อพาร์ตเมนต์ในตึก 国泰港汇中心 ใกล้สถานีรถไฟต้าเหลียน เช็กอิน 14:00 เช็กเอาต์ก่อน 12:00 ระวัง: ชื่อในแอปจองมีคำว่า Four Seasons แต่ไม่ใช่โรงแรม Four Seasons ต้าเหลียน อย่าบอกแท็กซี่ว่า 四季酒店 เพราะจะพาไปผิดที่ ให้ยื่นการ์ดแท็กซี่ที่เป็นที่อยู่แทน จากสนามบินนั่งรถไฟใต้ดินมาลงแถวสถานีรถไฟต้าเหลียนได้ ดูเส้นทางใน Amap เดินไปถนนรัสเซียได้ใกล้ ๆ",zh:"国泰港汇中心 · 中山区普照街50号",q:"国泰港汇中心 大连",src:[0],c:"จ่ายแล้ว"},
+   {id:"russia",st:"building",w:"บ่ายแก่",h:"ถนนสไตล์รัสเซีย",p:"ถนนคนเดินตึกสไตล์รัสเซียสีสด มีร้านของที่ระลึกและป้าย DALIAN เดินฟรี ถ่ายรูปช่วงแดดยังมี แล้วเดินต่อไปจัตุรัสจงซานได้ราว 15–20 นาที หรือนั่งแท็กซี่สั้น ๆ",zh:"俄罗斯风情街",q:"俄罗斯风情街 大连",src:[5],c:"ฟรี",ph:1},
+   {id:"zhongshan",st:"building",w:"ค่ำ",h:"จัตุรัสจงซาน ตอนเปิดไฟ",p:"ตึกยุคอาณานิคมล้อมวงเวียน ถ่ายรูปคู่ตอนไฟเปิดสวยที่สุด",zh:"中山广场",q:"中山广场 大连",src:[2],c:"ฟรี",ph:1},
+   {id:"dongguan",st:"camera",w:"ค่ำ",h:"ถนนตงกวน",p:"ย่านตึกเก่าที่ปรับปรุงใหม่ มีร้านเล็กและมุมถ่ายรูปเยอะ",zh:"东关街",q:"东关街 大连",src:[2],c:"ฟรี",ph:1},
+   {id:"feiniu",st:"bowl",w:"มื้อเย็น",h:"ร้านยากิโทริ 飛牛町",p:"อิซากายะญี่ปุ่นบนถนนตงกวน ไก่ย่างเสียบไม้ไม่เผ็ด",zh:"飛牛町·日料·烧鸟酒场(东关街店)",q:"飛牛町 东关街",src:[2],c:"~150 หยวน"}
+  ]},
+ {id:"d29",d:"29 ธ.ค.",t:"คาเฟ่ ชอปปิง",ic:"cup",title:"วันคาเฟ่และชอปปิง",sub:"ตื่นสายได้ เดินคาเฟ่ย่านหนานซาน ต่อด้วยย่านถนนซีอาน แล้วปิดวันที่ห้าง",cost:"~400 หยวน",tr:"หนานซานอยู่ใกล้ที่พัก เดินได้ ไปถนนซีอานและห้างใช้แท็กซี่ ~20 หยวนต่อเที่ยว",
+  scene:{bg:"linear-gradient(180deg,#ffd6e5 0%,#ffeccd 100%)",label:"Café & shopping day",st:[["cup",104,-8,"6%","16%"],["bag",86,8,"40%","28%"],["camera",80,-8,"64%","8%"],["heart",46,14,"86%","54%"],["star",44,6,"86%","6%"]]},
+  stops:[
+   {id:"dimsum",st:"bowl",w:"เช้า",h:"ติ่มซำร้าน 小城粥道",p:"สาขาจัตุรัสเจี่ยฟาง ฮะเก๋า เกี๊ยวกุ้ง ก๋วยเตี๋ยวหลอด และซาลาเปาไส้ครีมลาวาที่คนในโพสต์ TikTok บอกว่าดีที่สุด ไม่เผ็ด กินเสร็จนั่งแท็กซี่ต่อไปหนานซาน",zh:"小城粥道（解放广场店）",q:"小城粥道 解放广场",src:[5],c:"~100 หยวน"},
+   {id:"nanshan",st:"cup",w:"สาย",h:"ย่านคาเฟ่หนานซาน",p:"บรรยากาศคล้ายเกาหลี มีคาเฟ่ Hello Kitty และร้านเสื้อผ้าน่ารัก ทางเป็นเนิน ใส่รองเท้าสบาย",zh:"南山风情街",q:"南山风情街 大连",src:[1],c:"~80 หยวน",ph:1},
+   {id:"xian",st:"camera",w:"บ่าย",h:"ย่านถนนซีอาน",p:"ถนนคาเฟ่และร้านอาหารเกาหลีทั้งเส้น คนท้องถิ่นในคลิปแรกพามา สั่งอาหารเกาหลีให้บอก 不要辣",zh:"西安路",q:"西安路 大连",src:[1],c:"~120 หยวน",ph:1},
+   {id:"mall",st:"bag",w:"บ่ายแก่",h:"ห้าง Olympia 66 หรือ Pavilion",p:"เดินชอปปิงในที่อุ่น ห้างอยู่ไม่ไกลจากถนนซีอาน เดินเล่นก่อนไปกินบุฟเฟต์ปิ้งย่าง",zh:"恒隆广场 · 柏威年",q:"大连恒隆广场",src:[2],c:"ชอปปิง"},
+   {id:"kbbq",st:"bowl",w:"มื้อเย็น",h:"บุฟเฟต์ปิ้งย่างเกาหลี Xisanpang",p:"ในห้าง Big-U ถนนซีอาน ร้านตกแต่งธีมชินจัง คนละราว 80 หยวน ย่างหมูกับซอสไม่เผ็ดได้ ร้านปิดราว 21:00 ถ้าค้นชื่อจีนไม่เจอ ให้ค้น Xisanpang ใน Amap",zh:"喜三胖韩式自助烤肉（西安路）",q:"喜三胖 西安路 大连",src:[5],c:"80/คน"}
+  ],alt:["ถ้าอยากได้คาเฟ่ถ่ายรูปเพิ่ม","คาเฟ่ปลาทอง Sanchi Lane ตกแต่งดอกไม้กับตู้ปลาทอง มุมถ่ายรูปเยอะ แต่คนในโพสต์ TikTok เตือนว่าราคาแรง ยังหาชื่อจีนไม่เจอ ให้ค้น Sanchi Lane ใน Amap"]},
+ {id:"d30",d:"30 ธ.ค.",t:"รถราง ท่าเรือ",ic:"tram",title:"รถรางเก่าและท่าเรือประมง",sub:"นั่งรถรางร้อยปี ไปท่าเรือหลากสี แล้วรอแสงเย็นที่อ่าวหิน",cost:"~350 หยวน",tr:"รถราง 201 วิ่งผ่านใจกลางเมือง จากนั้นแท็กซี่ไปเหล่าหู่ทาน ~30 หยวน และไปอ่าวหลิงเจี่ยว บอกคนขับให้วิ่งเลียบถนนปินไห่ (滨海路) ซึ่งเป็นถนนเลียบทะเลที่สวยที่สุดของต้าเหลียน นั่งชมวิวในรถได้เลย",
+  scene:{bg:"linear-gradient(180deg,#9fdcff 0%,#d7f1ff 62%,#7fb8e8 62%,#5f9fdc 100%)",label:"Tram 201 · since 1909",st:[["tram",116,-4,"8%","18%"],["gull",54,-8,"46%","8%"],["gull",40,10,"58%","26%"],["fish",64,12,"74%","58%"],["pin",52,8,"86%","14%"]]},
+  stops:[
+   {id:"tram",st:"tram",w:"สาย",h:"นั่งรถรางสาย 201",p:"วิ่งมาตั้งแต่ปี 1909 ค่าโดยสาร 2 หยวน จ่ายด้วย Alipay เลือกขึ้นคันที่เป็นรถรางเก่า ถ่ายรูปในรถสวยมาก",zh:"201路有轨电车",src:[1],k:"tram",c:"2/คน",ph:1},
+   {id:"wharf",st:"fish",w:"กลางวัน",h:"ท่าเรือประมงเหล่าหู่ทาน",p:"ตึกหลากสีริมทะเล เดินถ่ายรูปฟรี กินมื้อกลางวันที่ร้าน 品海楼 เลือกเมนูนึ่งหรือผัดไม่เผ็ด",zh:"老虎滩渔人码头 · 品海楼",q:"老虎滩渔人码头",src:[2],c:"~200 หยวน",ph:1},
+   {id:"lingjiao",st:"gull",w:"ก่อน 16:00",h:"อ่าวหลิงเจี่ยว",p:"ชมทะเลก่อนฟ้ามืด แล้วนั่งแท็กซี่กลับเข้าเมือง",zh:"菱角湾",q:"菱角湾 大连",src:[2],k:"sunset",c:"ฟรี",ph:1}
+  ],alt:["ถ้าอยากชิลกว่านี้ หรืออยากเดินตลาดกลางคืน","ตัดอ่าวหลิงเจี่ยวออก แล้วกลับไปนั่งคาเฟ่ใกล้ที่พักแทน ตอนค่ำไปตลาดกลางคืนเจียวต้า (交大夜市 หรือ 西林夜市) ตรงข้ามมหาวิทยาลัยเจียวทง ของกินเยอะ คนในโพสต์ TikTok บอกว่าห้ามพลาดร้านหมึกทอดสีส้มตรงทางเข้า เปิดราว 16:00–23:00 ควรเช็กเวลาใน Amap ก่อนไป"]},
+ {id:"d31",d:"31 ธ.ค.",t:"เคานต์ดาวน์",ic:"firework",title:"ซิงไห่ ตงกั่ง และเคานต์ดาวน์",sub:"วันที่ควรได้แดดที่สุดของทริป เริ่มสายเพราะคืนนี้อยู่ดึก",cost:"~550 หยวน",tr:"แท็กซี่หรือรถไฟใต้ดินไปซิงไห่ จากนั้นแท็กซี่ไปตงกั่ง คืนเคานต์ดาวน์เรียกรถยาก ควรเผื่อเวลารอ",
+  scene:{bg:"linear-gradient(180deg,#2e2b6b 0%,#6d4fa8 55%,#ff9ab8 100%)",label:"Happy New Year 2027!",st:[["firework",90,0,"6%","6%"],["firework",64,20,"72%","4%"],["ferris",118,0,"36%","16%"],["star",40,-12,"88%","52%"],["heart",44,10,"20%","58%"]]},
+  stops:[
+   {id:"xinghai",st:"gull",w:"บ่ายต้น",h:"จัตุรัสซิงไห่ และคาเฟ่ Flamingo House",p:"ลานกว้างริมทะเล หน้าหนาวมีนกนางนวลฝูงใหญ่ (คลิป 3 ถ่ายไว้ช่วงคริสต์มาส) ซื้ออาหารนกที่ลานแล้วให้อาหารตอนแดดเย็น นั่งคาเฟ่วิวทะเลรอแสงเย็น",zh:"星海广场 · Flamingo House",q:"星海广场",src:[1,2,3],c:"~80 หยวน",ph:1},
+   {id:"kuahai",st:"cup",w:"~14:00",h:"คาเฟ่ 飞向海边 และจุดชมวิวสะพาน Kuahai",p:"ให้ DiDi ส่งที่ประตูใต้ของสวนสัตว์ป่าต้าเหลียน คาเฟ่ริมทะเลมีชิงช้าสวรรค์ จากคาเฟ่เดินเลียบทะเลไปจุดชมวิวสะพานที่ทอดยาวกลางทะเลได้ เหมือนทางเดินริมทะเลในคลิป 3 ลมแรงมาก ใส่หมวกกับถุงมือ ค้นชื่อคาเฟ่ 飞向海边 ใน Amap ได้เลย (บางรีวิวเขียนว่า Feixiang Haitian) มีมัทฉะลาเต้กับระเบียงไม้นั่งรับแดด แล้วนั่งแท็กซี่ต่อไปสวนสนุกซิงไห่ราว 10 นาที",zh:"飞向海边 · 大连森林动物园 南门",q:"飞向海边 大连",img:"飞向海边 大连",src:[3,5,6],c:"กาแฟ ~40",ph:1},
+   {id:"ride",st:"ferris",w:"~15:30",h:"เครื่องเล่นหมุนในสวนสนุกซิงไห่",p:"ไปตอนพระอาทิตย์ตก ฟ้าเป็นสีชมพู ทั้งสองคลิปบอกว่าโรแมนติกมาก",zh:"星海公园游乐园",q:"星海公园游乐园",src:[1,2],k:"sunset",c:"50/คน",ph:1},
+   {id:"venice",st:"pizza",w:"เย็น",h:"เมืองเวนิสต้าเหลียน และพิซซ่า DAPAULO",p:"ตึกสไตล์ยุโรปเลียบคลอง มุมถ่ายรูปยอดฮิต มื้อเย็นกินพิซซ่าเตาฟืน หรือถ้าอยากกินข้าวหน้าปลาดิบ ร้าน 阿水的生鱼饭 สาขาตงกั่งอยู่ย่านเดียวกัน สั่งแซลมอนแล้วบอกร้านว่า 不要海胆 (ไม่ใส่หอยเม่น)",zh:"大连海昌东方水城 · DAPAULO大宝罗",q:"大连东方水城",src:[1,2,6],c:"~200 หยวน",ph:1},
+   {id:"countdown",st:"firework",w:"ค่ำ–00:00",h:"เคานต์ดาวน์ที่ย่านตงกั่ง",p:"ลานน้ำพุดนตรีและท่าเรือยอชต์ Blue Harbor เดินจากเมืองเวนิสได้ เช็กประกาศงานของปีนี้ก่อน",zh:"东港音乐喷泉广场 · 蓝色港湾",q:"东港音乐喷泉广场",src:[2],c:"ฟรี"}
+  ],alt:["ถ้ามีแรงเหลือตอนเช้า","แวะให้อาหารกวางที่สวนไป๋หยุนลู่หมิง (白云鹿鸣) ซองละ 8 หยวน ใกล้จัตุรัสซิงไห่ หรือไปคาเฟ่ Lit Company ริมทะเลย่านตงกั่ง มีศาลาป้ายรถเมล์ริมทะเลกับป้ายสถานี 東港 ไว้ถ่ายรูป เหมาะกับช็อตแนวตั้งสำหรับ Shorts ค้น LIT COMPANY ใน Amap"]},
+ {id:"d01",d:"1 ม.ค.",t:"กลับบ้าน",ic:"heart",title:"วันกลับ",sub:"ปีใหม่วันแรก เผื่อเวลาไปสนามบิน 2–3 ชั่วโมงเพราะคนอาจเยอะ",cost:"~200 หยวน",tr:"แท็กซี่ไปตลาดปลาแล้วต่อไปสนามบิน เผื่อเวลารถติดวันหยุด",
+  scene:{bg:"linear-gradient(180deg,#bfe9ff 0%,#ffe6f0 100%)",label:"See you again, Dalian",st:[["plane",100,-10,"60%","10%"],["fish",70,-8,"8%","22%"],["heart",56,10,"34%","40%"],["suitcase",72,6,"84%","50%"]]},
+  stops:[
+   {id:"fishmarket",st:"fish",w:"ก่อนบิน",h:"ตลาดปลา 澳深鱼市",p:"มื้อสุดท้ายแบบอาหารทะเลนึ่งหรือย่าง และซื้อของฝากราคาตลาด",zh:"澳深鱼市(竹青街店)",q:"澳深鱼市 竹青街",src:[2],c:"~150 หยวน"}
+  ]}
+];
+var BUDGET=[
+ {n:"ที่พัก",d:"โรงแรมเครือราคากลาง 4 คืน × ~300 หยวน",cny:1200,col:"var(--k-blue)"},
+ {n:"อาหาร",d:"5 วัน × ~200 หยวน สำหรับ 2 คน",cny:1000,col:"var(--k-yellow)"},
+ {n:"กิจกรรมและคาเฟ่",d:"เครื่องเล่นซิงไห่ 100 รถราง คาเฟ่ และค่าเข้าเล็ก ๆ น้อย ๆ",cny:300,col:"var(--k-pink)"},
+ {n:"เดินทางในเมือง",d:"แท็กซี่และ DiDi รวมไปกลับสนามบิน",cny:400,col:"var(--k-mint)"},
+ {n:"ชอปปิงและเงินเผื่อ ~15%",d:"ซิม/VPN ของฝาก และเงินสำรองกรณีฉุกเฉิน",cny:600,col:"var(--k-orange)"}
+];
+var FOOD=[
+ {n:"ปลาเหลืองทอด",z:"小黄鱼",w:"คลิปแรกบอกว่าอร่อยมาก ไม่เผ็ด",s:"fish"},
+ {n:"สตูหม้อเหล็กตงเป่ย",z:"铁锅炖",w:"รสเค็มหวาน ร้อนและอิ่ม เหมาะกับอากาศติดลบ",s:"bowl"},
+ {n:"อาหารทะเลนึ่ง",z:"清蒸海鲜",w:"หอยเชลล์นึ่งกระเทียม หอยนางรม กุ้ง",s:"fish"},
+ {n:"เหมินจื่อ",z:"焖子",w:"วุ้นแป้งทอดราดซอสงา จานละราว 5 หยวน",s:"bowl"},
+ {n:"ยากิโทริ",z:"烧鸟",w:"ร้าน 飛牛町 บนถนนตงกวน",s:"star"},
+ {n:"เกี๊ยวน้ำ",z:"水饺",w:"เกี๊ยวไส้หมูหรือกุ้ง ถูกและอิ่ม",s:"bowl"},
+ {n:"พิซซ่าเตาฟืน",z:"DAPAULO",w:"ที่เมืองเวนิสต้าเหลียน",s:"pizza"},
+ {n:"หม้อไฟอาหารทะเลแบบต้าเหลียน",z:"大连海鲜火锅",w:"หม้อปล่องร้อน ๆ ใส่ปู กุ้ง หอย ปลา คนใน TikTok ให้ 10/10 ราว 120 หยวนสำหรับ 2 คน",s:"fish"},
+ {n:"หมูย่างเกาหลี",z:"韩式烤肉",w:"ถนนซีอานมีร้านเกาหลีเยอะ ราว 160 หยวนสำหรับ 2 คน ไม่เผ็ด",s:"bowl"},
+ {n:"สตรอว์เบอร์รี่หน้าหนาว",z:"草莓",w:"ร้านผลไม้ขายกล่องละราว 20 หยวน ลูกใหญ่เท่าฝ่ามือ หวานมาก",s:"heart"},
+ {n:"ข้าวหน้าแซลมอน",z:"阿水的生鱼饭",w:"สาขาตงกั่ง รีวิวบอกว่าถูกกว่าไทยเยอะ สั่งแบบไม่ใส่หอยเม่น 不要海胆",s:"fish"}
+];
+var PACK=["พาสปอร์ตเหลืออายุเกิน 6 เดือน","ผูกบัตรกับ Alipay หรือ WeChat Pay","VPN หรือซิมโรมมิ่ง","แจ็กเก็ตกันลม และฮีทเทค","หมวกไหมพรม ถุงมือ ผ้าพันคอ","แผ่นแปะร้อน","รองเท้าพื้นกันลื่นที่เดินขึ้นเนินสบาย","ถุงเท้าหนาและเสื้อสเวตเตอร์","ยาประจำตัวและยาสามัญ","สำเนาพาสปอร์ต (เก็บแยกกับตัวจริง)","เสื้อสีแดงหรือขาวไว้ถ่ายรูปทะเล","ทิชชูพกพา","ปลั๊กแปลงขา Type I (สามขาแบน) ไฟ 220V เท่าไทย","ถุงมือแบบทัชสกรีนได้","ลิปบาล์มและครีมทาผิว อากาศแห้งมาก","เงินสดหยวนเล็กน้อย ~500 หยวน","เอกสารประกันและการจองแบบออฟไลน์","จองโรงแรมย่านจงซาน","เช็กงานเคานต์ดาวน์ที่ตงกั่ง","พาวเวอร์แบงก์"];
+var PHOTOS={
+ russia:{u:"images/russia.jpg",c:"ถนนสไตล์รัสเซีย",a:"Pixabay",l:"Pixabay Content License",p:"https://pixabay.com/photos/dalian-russian-street-buildings-6011464/",s:"Pixabay"},
+ hotel:{u:"images/hotel.jpg",c:"ย่านจงซานยามค่ำคืนหลังหิมะตก มองจากตึกสูง (ไม่ใช่โรงแรมที่เราจะพัก)",a:"Pixabay",l:"Pixabay Content License",p:"https://pixabay.com/photos/china-dalian-night-lighting-color-5963783/",s:"Pixabay"},
+ dimsum:{u:"images/dimsum.jpg",c:"ภาพตัวอย่างติ่มซำ ไม่ใช่ร้าน 小城粥道",a:"Pixabay",l:"Pixabay Content License",p:"https://pixabay.com/photos/dimsum-chinese-cuisine-chinese-food-2097947/",s:"Pixabay"},
+ feiniu:{u:"images/feiniu.jpg",c:"ภาพตัวอย่างยากิโทริ ไม่ใช่ร้าน 飛牛町",a:"Pixabay",l:"Pixabay Content License",p:"https://pixabay.com/photos/japanese-food-chicken-teriyaki-3561782/",s:"Pixabay"},
+ kbbq:{u:"images/kbbq.jpg",c:"ภาพตัวอย่างปิ้งย่างเกาหลี ไม่ใช่ร้าน Xisanpang",a:"Pixabay",l:"Pixabay Content License",p:"https://pixabay.com/photos/korean-barbecue-barbecue-korean-food-8579177/",s:"Pixabay"},
+ kuahai:{u:"images/kuahai.jpg",c:"สะพานข้ามอ่าวซิงไห่กับนกนางนวล ถ่ายเดือนธันวาคม (มุมจากฝั่งซิงไห่ ไม่ใช่จุดชมวิว Kuahai โดยตรง)",a:"Yhz1221",l:"CC BY-SA 4.0",p:"https://commons.wikimedia.org/wiki/File:Dalian_Xinghai_Bay_Bridge.jpg"},
+ xian:{u:"images/xian.jpg",c:"ย่านช็อปปิงถนนซีอาน ภาพปี 2009 ปัจจุบันร้านอาจเปลี่ยนไปแล้ว",a:"Yoshi Canopus",l:"CC BY-SA 3.0",p:"https://commons.wikimedia.org/wiki/File:China-Liaoning-Dalian-XianRdShopping.jpg"},
+ zhongshan:{u:"images/zhongshan.jpg",c:"จัตุรัสจงซาน",a:"xiquinhosilva",l:"CC BY 2.0",p:"https://commons.wikimedia.org/wiki/File:Zhongshan_Square,_Aug2018.jpg"},
+ tram:{u:"images/tram.jpg",c:"รถรางสาย 201",a:"CEphoto, Uwe Aranas",l:"CC BY-SA 3.0",p:"https://commons.wikimedia.org/wiki/File:Dalian_Liaoning_China_Tramway-line-201-01.jpg"},
+ lingjiao:{u:"images/lingjiao.jpg",c:"ถนนเลียบชายฝั่งปินไห่ระหว่างทาง (ไม่ใช่อ่าวหลิงเจี่ยวโดยตรง)",a:"燃玉",l:"CC BY-SA 3.0",p:"https://commons.wikimedia.org/wiki/File:%E6%BB%A8%E6%B5%B7%E4%B8%AD%E8%B7%AF%E7%BA%A65000%E7%B1%B3(retouched).jpg"},
+ mall:{u:"images/mall.jpg",c:"ห้าง Olympia 66 (恒隆广场)",a:"Wabrinshkoze",l:"CC BY-SA 4.0",p:"https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E8%BF%9E%E6%81%92%E9%9A%86%E5%B9%BF%E5%9C%BA.jpg"},
+ xinghai:{u:"images/xinghai.jpg",c:"จัตุรัสซิงไห่",a:"CEphoto, Uwe Aranas",l:"CC BY-SA 3.0",p:"https://commons.wikimedia.org/wiki/File:Dalian_China_Xinghai-Square-01.jpg"},
+ ride:{u:"images/ride.jpg",c:"ชายหาดสวนซิงไห่ตอนหน้าหนาว",a:"超级核潜艇",l:"CC BY-SA 4.0",p:"https://commons.wikimedia.org/wiki/File:Xinghai_Park_of_Dalian_01.jpg"},
+ wharf:{u:"images/wharf.jpg",c:"รูปปั้นเสือที่เหล่าหู่ทาน ย่านเดียวกับท่าเรือประมง",a:"Berniecourt",l:"CC BY-SA 4.0",p:"https://commons.wikimedia.org/wiki/File:Laohu_statue,_Laohutan,_Dalian_China.JPG"},
+ fishmarket:{u:"images/fishmarket.jpg",c:"หอยเป๋าฮื้อแห้ง ของฝากขึ้นชื่อของต้าเหลียน (ภาพตัวอย่าง)",a:"Fumikas Sagisavas",l:"CC0",p:"https://commons.wikimedia.org/wiki/File:Dalian_dried_abalones.jpg"},
+ countdown:{u:"images/countdown.jpg",c:"ย่านตงกั่งมองจากมุมสูง",a:"HSJ233",l:"CC BY-SA 4.0",p:"https://commons.wikimedia.org/wiki/File:Donggang_Dalian.jpg"}
+};
+function photo(id){var p=PHOTOS[id];if(!p)return "";
+ return '<figure class="photo"><img src="'+p.u+'" alt="'+esc(p.c)+'" loading="lazy"><figcaption><b>'+esc(p.c)+'</b> · ภาพ: '+esc(p.a)+' · <a href="'+p.p+'" target="_blank" rel="noopener">'+esc(p.l)+'</a> · '+esc(p.s||"Wikimedia Commons")+'</figcaption></figure>';}
+var PT={
+ hotel:["หน้าต่างห้อง ห้องอยู่ตึกสูงเห็นวิวเมือง","ตอนเพิ่งถึง ยังสดชื่น","วางกระเป๋าเดินทางคู่กันแล้วถ่ายรองเท้าสองคู่จากด้านบน เป็นรูปเปิดทริป"],
+ russia:["กลางถนนคนเดิน ให้ตึกยอดแหลมกับตึกสูงอยู่ด้านหลัง","15:30–16:15 แดดเย็นทำให้ตึกสีส้มสว่าง","เดินเคียงกันเข้าหากล้อง หรือยืนหน้าป้าย DALIAN"],
+ zhongshan:["ขอบวงเวียน ให้ตึกโดมที่เปิดไฟอยู่ด้านหลัง","หลังพระอาทิตย์ตกราว 15–30 นาที ฟ้ายังเป็นสีน้ำเงินเข้ม","จับมือเดินข้ามลาน ให้อีกคนถ่ายจากด้านหลัง"],
+ dongguan:["ซอยตึกอิฐที่มีไฟประดับและประตูโค้ง","ค่ำ หลังร้านเปิดไฟ","ยืนคนละฝั่งประตูโค้งแล้วหันมามองกัน"],
+ feiniu:["บนโต๊ะ ใต้ไฟส้มของร้าน","ตอนอาหารเพิ่งมาถึง","ยกไม้ยากิโทริชนกันแทนแก้วแล้วถ่ายแค่มือสองข้าง"],
+ nanshan:["หน้าประตูคาเฟ่สีพาสเทล หรือโต๊ะริมหน้าต่าง","สาย 10:30–12:00 แสงนุ่ม","ชนแก้วกาแฟคู่กัน ถ่ายมือกับแก้วให้ชัด หน้าคนเบลอ"],
+ xian:["กลางถนนที่เห็นป้ายร้านเรียงยาว","บ่าย","เดินเคียงกันตามธรรมชาติ อีกคนถ่ายจากไกลด้วยโหมด 2x หรือ 3x"],
+ mall:["ของตกแต่งปีใหม่ในห้าง ช่วงนี้มักมีต้นไม้ใหญ่กลางห้าง","เย็น","ถ่ายเซลฟี่คู่ผ่านกระจกบานใหญ่หรือผนังลิฟต์"],
+ tram:["ริมหน้าต่างไม้ในรถราง หรือริมถนนตอนรถรางวิ่งผ่าน","สาย แดดส่องเข้าหน้าต่าง","คนหนึ่งนั่งมองออกนอกหน้าต่าง อีกคนถ่ายจากที่นั่งฝั่งตรงข้าม"],
+ wharf:["ตึกหลากสีริมน้ำ","กลางวัน แดดแรงสีจะสด","ยืนคนละสีตึก ใส่ผ้าพันคอสีตัดกับผนัง หรือนั่งริมท่าหันหลังให้กล้อง"],
+ lingjiao:["โขดหินริมทะเล ให้ขอบฟ้าอยู่ด้านหลัง","ก่อน 16:00 แสงเฉียง","ยืนหันหน้าหากันให้เป็นเงาตัดฟ้า ระวังหินลื่น"],
+ xinghai:["กลางลานตรงที่นกนางนวลบินวน","ราว 15:45–16:15 ก่อนแดดหมด","ยื่นอาหารนกขึ้นฟ้า ให้อีกคนกดถ่ายรัวหรือเปิด Live Photo จะได้จังหวะนกโฉบพอดี"],
+ dimsum:["โต๊ะที่มีเข่งติ่มซำวางเต็ม","ตอนอาหารเพิ่งมา ไอยังลอย","ถ่ายจากด้านบน แล้วให้มือสองคนคีบติ่มซำชิ้นเดียวกัน"],
+ kbbq:["มุมตกแต่งธีมชินจังในร้าน","ก่อนเริ่มย่าง","ทำท่าเลียนแบบชินจังข้างตุ๊กตาในร้าน"],
+ kuahai:["ริมทะเลที่เห็นสะพานทอดยาวด้านหลัง หรือหน้าชิงช้าสวรรค์ของคาเฟ่","14:00–15:30","ยืนพิงราว หันหน้าหากัน วางสะพานไว้หนึ่งในสามของภาพ"],
+ ride:["บนเครื่องเล่น ให้ฟ้าชมพูอยู่ด้านหลัง","ตอนพระอาทิตย์ตก ราว 16:20–16:35","เซลฟี่คู่ ปิดแฟลช แตะหน้าจอที่หน้าคนให้แสงพอดี"],
+ venice:["บนสะพานข้ามคลอง ให้ตึกเรียงอยู่สองฝั่ง","ช่วงไฟเปิด ราว 17:00","ยืนกลางสะพาน อีกคนถ่ายจากริมคลองด้วยเลนส์ 0.5x ให้เห็นตึกทั้งแถว"],
+ countdown:["หน้าน้ำพุดนตรี","23:55–00:05","ถ่ายวิดีโอสั้นตอนนับถอยหลัง แล้วกอดกันตอนเที่ยงคืน ถือป้าย 2027 ที่ทำเองติดไปด้วย"],
+ fishmarket:["บนโต๊ะอาหาร","ก่อนเริ่มกิน","ถ่ายถาดอาหารทะเลจากด้านบน แล้วให้มือสองคนคีบชิ้นเดียวกัน"]
+};
+function ptip(id){var t=PT[id];if(!t)return "";
+ return '<details class="ptip"><summary>'+stk("camera",22,-8)+'มุมถ่ายรูปคู่</summary><dl><dt>ยืนตรงไหน</dt><dd>'+esc(t[0])+'</dd><dt>ช่วงไหน</dt><dd>'+esc(t[1])+'</dd><dt>ท่าโพส</dt><dd>'+esc(t[2])+'</dd></dl></details>';}
+/* YouTube shot list: H = landscape for the vlog, V = vertical for Shorts, B = both, T = talk to camera */
+var SHOT={
+ hotel:[["H","ป้ายสนามบินกับตอนแตะบัตรขึ้นรถไฟใต้ดิน"],["H","ลากกระเป๋าเข้าโรงแรม ถ่ายกว้างจากด้านนอก"],["T","เปิดประตูห้องแล้วพูดว่า \"ถึงต้าเหลียนแล้ว\""],["V","รูมทัวร์สั้น ๆ 15 วินาที จบที่วิวหน้าต่าง"]],
+ zhongshan:[["B","ไทม์แลปส์ฟ้าเปลี่ยนสีกับตึกเปิดไฟ วางมือถือนิ่ง 1–2 นาที"],["H","แพนช้า ๆ รอบวงเวียน"],["V","เดินจับมือข้ามลาน ถ่ายจากด้านหลัง"],["T","พูดว่าหนาวแค่ไหน ให้เห็นไอจากปาก"]],
+ dongguan:[["H","เดินตามทางในซอยตึกอิฐ ถือกล้องระดับอก"],["V","เดินผ่านประตูโค้งแล้วออกจากเฟรม ใช้เป็นช็อตเปลี่ยนฉาก"],["H","ไฟประดับกับป้ายร้านภาษาจีนแบบใกล้ ๆ"]],
+ feiniu:[["V","ไม้ยากิโทริตอนวางบนโต๊ะ ควันยังลอย"],["H","ชนไม้ยากิโทริแทนแก้ว ถ่ายแค่มือ"],["T","ชิมคำแรกแล้วให้คะแนน 1–10"]],
+ nanshan:[["H","เดินขึ้นเนินถนนคาเฟ่"],["V","หน้าร้านคาเฟ่น่ารัก เปิดประตูเดินเข้าไป"],["H","ยกแก้วกาแฟชนกันใกล้ ๆ"],["T","รีวิวเมนูกับราคาแบบสั้น ๆ"]],
+ xian:[["H","ถนนป้ายร้านเรียงยาว ซูม 2x ให้ภาพแน่น"],["V","หมูย่างบนกระทะ อัดเสียงฉ่าด้วย"],["T","สรุปค่าอาหารมื้อนี้เป็นเงินบาท"]],
+ mall:[["H","ของตกแต่งปีใหม่กลางห้าง"],["V","ช็อปปิงแบบตัดเร็ว ของที่ซื้อทีละชิ้น"],["T","โชว์ของที่ได้กับราคา"]],
+ tram:[["B","รถรางวิ่งเข้ามาหากล้อง ยืนริมฟุตบาท"],["H","ข้างในรถรางไม้ เก้าอี้ หน้าต่าง คนขับ"],["H","สแกนจ่าย 2 หยวนแบบใกล้ ๆ"],["V","วิวนอกหน้าต่างระหว่างรถวิ่ง"]],
+ wharf:[["H","แพนตึกหลากสีริมน้ำ"],["V","เดินผ่านตึกทีละสี ตัดต่อเป็นช็อตเปลี่ยนสี"],["H","เรือประมงกับตาข่ายแบบใกล้ ๆ"],["T","บอกราคามื้อกลางวัน"]],
+ lingjiao:[["H","คลื่นซัดโขดหิน ถ่ายนิ่ง 10 วินาที"],["V","เงาสองคนตัดฟ้า"],["H","อัดเสียงคลื่นอย่างเดียว 30 วินาที ไว้เป็นเสียงประกอบ"]],
+ xinghai:[["B","นกนางนวลโฉบกินอาหารจากมือ ใช้โหมดสโลว์โมชัน (ช็อตเด่นสำหรับ Shorts)"],["H","ภาพกว้างลานกับฝูงนก"],["T","อาหารนกซื้อที่ไหน ราคาเท่าไร"]],
+ dimsum:[["V","เปิดฝาเข่ง ให้เห็นไอลอยขึ้น"],["H","บีบซาลาเปาลาวาให้ไส้ไหล"],["T","ให้คะแนนติ่มซำแต่ละอย่าง"]],
+ kbbq:[["V","หมูสามชั้นบนกระทะ อัดเสียงฉ่าด้วย"],["H","ทัวร์ร้านธีมชินจัง"],["T","บุฟเฟต์คนละ 80 หยวน คุ้มไหม"]],
+ kuahai:[["H","สะพานทอดยาวกลางทะเล วางกล้องนิ่ง"],["V","เดินเลียบทะเลจากคาเฟ่ไปจุดชมวิว ถ่ายจากด้านหลัง"],["B","ไทม์แลปส์แดดเย็นกับสะพาน"],["H","ชิงช้าสวรรค์หน้าคาเฟ่"]],
+ ride:[["V","เซลฟี่บนเครื่องเล่นตอนฟ้าเป็นสีชมพู"],["H","เครื่องเล่นหมุนถ่ายจากด้านล่าง"],["T","ความรู้สึกตอนอยู่ข้างบน"]],
+ venice:[["H","ตึกเรียงสองฝั่งคลองช่วงไฟเปิด"],["V","ยกพิซซ่าชิ้นแรก ให้เห็นชีสยืด"],["H","ป้ายร้านกับเตาฟืนแบบใกล้ ๆ"]],
+ countdown:[["H","ฝูงคนกับน้ำพุก่อนเที่ยงคืน"],["V","10 วินาทีสุดท้ายจนถึงเที่ยงคืน ถ่ายต่อเนื่องไม่ต้องหยุด (ช็อตเด่นสำหรับ Shorts)"],["T","พูด \"สวัสดีปีใหม่ 2027\" กับกล้องด้วยกัน"]],
+ fishmarket:[["H","บรรยากาศตลาดปลา ร้านเรียงกัน"],["V","ถาดอาหารทะเลบนโต๊ะ ถ่ายจากด้านบน"],["T","สรุปค่าใช้จ่ายทั้งทริป ใช้เป็นช็อตปิดคลิป"]]
+};
+SHOT.russia=[["H","แพนช้า ๆ ตามถนน ให้เห็นตึกเรียงสองฝั่ง"],["V","เดินเข้าหากล้องกลางถนนคนเดิน"],["H","ป้าย DALIAN กับซุ้มโค้งแบบใกล้ ๆ"]];
+var SHOTK={H:["แนวนอน","h"],V:["แนวตั้ง","v"],B:["ทั้งสองแบบ","b"],T:["พูดหน้ากล้อง","t"]};
+var shotTicks={};try{shotTicks=JSON.parse(store("dl-shots")||"{}")||{};}catch(e){shotTicks={};}
+function shotNm(w){return w==="a"?'<span class="nm a">Jay</span>':w==="b"?'<span class="nm b">Aom</span>':"";}
+function shots(id){var L=SHOT[id];if(!L)return "";
+ return '<details class="shots" data-shots="'+id+'"><summary>'+stk("star",22,8)+'ช็อตสำหรับ YouTube <span class="shc"></span></summary><ul>'+
+  L.map(function(x,i){var k="sh_"+id+"_"+i;return '<li><label><input type="checkbox" data-shot="'+k+'"><span><em class="fmt '+SHOTK[x[0]][1]+'">'+SHOTK[x[0]][0]+'</em> '+esc(x[1])+' <i class="shw"></i></span></label></li>';}).join("")+'</ul></details>';}
+function paintShots(){var tot=0,dn=0;Object.keys(SHOT).forEach(function(id){SHOT[id].forEach(function(x,i){tot++;if(shotTicks["sh_"+id+"_"+i])dn++;});});
+ document.querySelectorAll("[data-shot]").forEach(function(b){var w=shotTicks[b.dataset.shot];b.checked=!!w;var t=b.parentNode.querySelector(".shw");if(t)t.innerHTML=w?shotNm(w):"";});
+ document.querySelectorAll("[data-shots]").forEach(function(d){var id=d.dataset.shots,L=SHOT[id],n=L.filter(function(x,i){return shotTicks["sh_"+id+"_"+i];}).length;var c=d.querySelector(".shc");c.textContent=n+"/"+L.length;c.classList.toggle("ok",n===L.length);});
+ var g=document.getElementById("shot-total");if(g)g.textContent="ถ่ายแล้ว "+dn+" จาก "+tot+" ช็อต";}
+function shotSave(key,on){if(on)shotTicks[key]=(me==="a"||me==="b")?me:1;else delete shotTicks[key];store("dl-shots",JSON.stringify(shotTicks));paintShots();}
+document.addEventListener("change",function(e){var b=e.target;if(b&&b.dataset&&b.dataset.shot)shotSave(b.dataset.shot,b.checked,b);});
+var SRC={0:["แผนเดิม",""],1:["คลิป 1","c1"],2:["คลิป 2","c2"],3:["คลิป 3","c3"],4:["TikTok","c4"],5:["TikTok 2","c4"],6:["รีวิวคาเฟ่","c3"]};
+var HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.5 8.1 3.6 4.5 7.1 4.5c2 0 3.6 1.1 4.9 2.8 1.3-1.7 2.9-2.8 4.9-2.8 3.5 0 5.6 3.6 4.4 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg>';
+var NAMES={};DAYS.forEach(function(d){d.stops.forEach(function(s){NAMES[s.id]=s.h;});});
+
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+
+/* countdown */
+var target=new Date("2026-12-27T00:00:00+07:00").getTime();
+function tick(){var ms=Math.max(0,target-Date.now());var s=Math.floor(ms/1000);
+ document.getElementById("cd-d").textContent=Math.floor(s/86400);
+ document.getElementById("cd-h").textContent=String(Math.floor(s%86400/3600)).padStart(2,"0");
+ document.getElementById("cd-m").textContent=String(Math.floor(s%3600/60)).padStart(2,"0");
+ document.getElementById("cd-s").textContent=String(s%60).padStart(2,"0");}
+tick();setInterval(tick,1000);
+/* countdown bubble: before the trip, during it, and after we are home */
+function cdMsg(){var el=document.getElementById("cd-msg"),box=document.getElementById("cd-box"),road=document.getElementById("cd-road");if(!el)return;
+ var n=dlNow(),TRIP=["2026-12-28","2026-12-29","2026-12-30","2026-12-31","2027-01-01"],ti=TRIP.indexOf(n.date),alb=document.getElementById("album-sec");
+ var days=Math.floor((target-Date.now())/864e5),html;if(Date.now()>=target)days=-1;
+ if(/[?&]now=/.test(location.search)){var sim=Date.parse(n.date+"T"+String(Math.floor(n.mins/60)).padStart(2,"0")+":"+String(n.mins%60).padStart(2,"0")+":00+08:00");days=sim>=target?-1:Math.floor((target-sim)/864e5);}
+ if(ti>=0){box.hidden=true;road.hidden=true;
+  html='<b>วันที่ '+(ti+1)+' จาก 5 ที่ต้าเหลียน</b><span>'+(ti===4?"สวัสดีปีใหม่ 2027 เดินทางกลับปลอดภัยนะ":ti===3?"คืนนี้เคานต์ดาวน์ด้วยกัน":"เที่ยวให้สนุก ถ่ายรูปเยอะ ๆ")+'</span>'+(alb?'<a href="#album-sec">เพิ่มรูปลงอัลบั้ม</a>':'');}
+ else if(n.date>"2027-01-01"){box.hidden=true;road.hidden=true;html='<b>กลับมาแล้ว ทริปนี้น่ารักมาก</b>'+(alb?'<a href="#album-sec">เปิดอัลบั้มดูกัน</a>':'<span>ไว้ไปเที่ยวด้วยกันอีกนะ</span>');}
+ else{box.hidden=days<0;road.hidden=false;
+  var line=days<0?"วันนี้บินแล้ว! เจอกันที่สนามบิน":days===0?"พรุ่งนี้บินแล้ว! นอนเร็ว ๆ นะ":days<=7?"แพ็กกระเป๋าได้แล้ว อย่าลืมเสื้อกันหนาว":days<=21?"เช็กลิสต์ก่อนบินทำครบหรือยัง":"จองตั๋วกับที่พักให้เรียบร้อย";
+  html='<b>'+(days<0?"วันนี้บินไปต้าเหลียน!":days===0?"อีกไม่ถึงวันได้ไปต้าเหลียน!":"อีก "+days+" วันได้ไปต้าเหลียน!")+'</b><span>'+line+'</span>';
+  var start=Date.parse("2026-11-19T00:00:00+07:00"),pct=Math.max(0,Math.min(1,(Date.now()-start)/(target-start)));
+  if(/[?&]now=/.test(location.search))pct=Math.max(0,Math.min(1,1-days/38));
+  var pl=document.getElementById("cd-pl");if(!pl.firstChild)pl.innerHTML=stk("plane",34,8);
+  pl.style.left="calc((100% - 56px) * "+pct.toFixed(3)+" + 17px)";}
+ el.innerHTML=html;}
+cdMsg();setInterval(cdMsg,60000);
+
+/* snow + sparkles */
+(function(){var c=document.getElementById("snow"),x=c.getContext("2d"),fl=[],W,H,dpr=Math.min(2,window.devicePixelRatio||1);
+ var still=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+ function size(){W=c.clientWidth;H=c.clientHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);}
+ size();window.addEventListener("resize",size);
+ for(var i=0;i<70;i++)fl.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.6+.8,v:Math.random()*.5+.25,o:Math.random()*Math.PI*2});
+ function draw(){x.clearRect(0,0,W,H);x.fillStyle="rgba(255,255,255,.9)";
+  fl.forEach(function(f){x.beginPath();x.arc(f.x,f.y,f.r,0,7);x.fill();
+   if(!still){f.y+=f.v;f.o+=.01;f.x+=Math.sin(f.o)*.4;if(f.y>H+4){f.y=-4;f.x=Math.random()*W;}}});
+  if(!still)requestAnimationFrame(draw);}
+ draw();})();
+
+/* budget */
+function fmt(n){return Math.round(n).toLocaleString("th-TH");}
+function renderBudget(){var r=parseFloat(document.getElementById("rate").value);if(!(r>0))r=5;
+ var tot=BUDGET.reduce(function(a,b){return a+b.cny;},0);
+ document.getElementById("b-thb").textContent="~"+fmt(tot*r)+" ฿";
+ document.getElementById("b-cny").textContent="รวม ~"+fmt(tot)+" หยวน สำหรับ 2 คน · ตกคนละ ~"+fmt(tot*r/2)+" ฿";
+ document.getElementById("b-stack").innerHTML=BUDGET.map(function(b){return '<i style="width:'+(b.cny/tot*100)+'%;background:'+b.col+'"></i>';}).join("");
+ document.getElementById("b-rows").innerHTML=BUDGET.map(function(b){return '<div class="brow"><span class="sw" style="background:'+b.col+'"></span><div>'+esc(b.n)+'<small>'+esc(b.d)+'</small></div><div class="amt">'+fmt(b.cny)+' ¥<small>~'+fmt(b.cny*r)+' ฿</small></div></div>';}).join("");}
+var rateIn=document.getElementById("rate");var sr=store("dl-rate");if(sr)rateIn.value=sr;
+rateIn.addEventListener("input",function(){store("dl-rate",rateIn.value);renderBudget();});
+renderBudget();
+
+/* hearts */
+var hearts={};var me="local";var db=null;
+function counts(id){var s=hearts[id];return s?Object.keys(s).length:0;}
+function mine(id){return !!(hearts[id]&&hearts[id][me]);}
+function heartBtn(id){var n=counts(id),on=mine(id),both=n>=2;
+ return '<button class="heart'+(on?" on":"")+(both?" both":"")+'" data-heart="'+id+'" aria-pressed="'+on+'" aria-label="อยากไป '+esc(NAMES[id])+'">'+HEART+'<span>'+(n||"")+'</span></button>';}
+function refreshHearts(){document.querySelectorAll("[data-heart]").forEach(function(b){var t=document.createElement("div");t.innerHTML=heartBtn(b.dataset.heart);var nb=t.firstChild;b.className=nb.className;b.setAttribute("aria-pressed",nb.getAttribute("aria-pressed"));b.innerHTML=nb.innerHTML;});renderPicks();}
+function renderPicks(){var el=document.getElementById("picks");var ids=Object.keys(hearts).filter(function(k){return counts(k)>0&&NAMES[k];});
+ if(!ids.length){el.innerHTML='<div class="empty">ยังไม่มีใครกดหัวใจ เลือกวันด้านบนแล้วกดหัวใจที่การ์ดสถานที่ที่อยากไป</div>';return;}
+ ids.sort(function(a,b){return counts(b)-counts(a);});
+ el.innerHTML=ids.map(function(k){return '<span class="pick'+(counts(k)>=2?" both":"")+'">'+(counts(k)>=2?"ทั้งคู่ · ":"")+esc(NAMES[k])+'</span>';}).join("");}
+function safeId(s){return String(s).replace(/[^A-Za-z0-9_-]/g,"_").slice(0,80);}
+function toggle(id,btn){var on=mine(id);
+ if(!hearts[id])hearts[id]={};if(on)delete hearts[id][me];else hearts[id][me]=1;
+ btn.classList.remove("pop");void btn.offsetWidth;btn.classList.add("pop");refreshHearts();
+ if(db){var ref=db.collection("hearts").doc(id+"__"+safeId(me));(on?ref.delete():ref.set({place:id,by:me,at:Date.now()})).catch(function(e){setSync("บันทึกหัวใจไม่สำเร็จ ("+(e&&e.code||"error")+") ลองกดใหม่อีกครั้ง");});}
+ else{store("dl-hearts",JSON.stringify(hearts));}}
+function setSync(t){document.getElementById("sync").textContent=t;}
+
+/* days */
+var cur=0;
+function renderTickets(){document.getElementById("tickets").innerHTML=DAYS.map(function(d,i){
+ return '<button class="ticket" role="tab" id="tab-'+d.id+'" aria-selected="'+(i===cur)+'" data-i="'+i+'"><span class="ic">'+icon(d.ic)+'</span><span><span class="d">'+d.d+'</span><span class="t">'+d.t+'</span></span></button>';}).join("");}
+function renderDay(){var d=DAYS[cur];var v=document.getElementById("dayview");
+ var sc='<div class="scene" aria-hidden="true"><div class="sky" style="background:'+d.scene.bg+'"></div>'+d.scene.st.map(function(s,i){return '<span style="position:absolute;left:'+s[3]+';top:'+s[4]+'">'+stk(s[0],s[1],s[2],i%2?"bob2":"bob")+'</span>';}).join("")+'<span class="label">'+esc(d.scene.label)+'</span></div>';
+ var h=sc+'<div class="dayhead"><div><h2>'+esc(d.title)+'</h2><div class="sub">'+esc(d.sub)+'</div><span class="daycost">ใช้จ่ายวันนี้ '+esc(d.cost)+' (2 คน)</span></div><div class="nav2"><button id="prev" aria-label="วันก่อนหน้า"'+(cur===0?" disabled":"")+'>&#8592;</button><button id="next" aria-label="วันถัดไป"'+(cur===DAYS.length-1?" disabled":"")+'>&#8594;</button></div></div>';
+ h+='<div class="sunbar" aria-hidden="true"><span class="l">07:15</span><span class="s">16:35 พระอาทิตย์ตก</span><span class="r">มืด</span></div><div class="sunnote">เวลาโดยประมาณช่วงปลายธันวาคม</div>'+(d.tr?'<div class="sunnote"><b>การเดินทางวันนี้:</b> '+esc(d.tr)+'</div>':"");
+ h+='<ol class="timeline">'+d.stops.map(function(s,i){
+  var tags=(s.c?'<span class="tag cost">'+esc(s.c)+'</span>':"")+(s.ph?'<span class="tag photo">มุมถ่ายรูป</span>':"")+s.src.map(function(n){return '<span class="tag '+SRC[n][1]+'">'+SRC[n][0]+'</span>';}).join("")+(s.k==="sunset"?'<span class="tag sun">ไปให้ทันแสง</span>':"");
+  var zh='<div class="zh"><span>'+esc(s.zh)+'</span>'+(s.id in TAXI?'<button class="taxi" data-taxi="'+s.id+'">การ์ดแท็กซี่</button>':'')+'<button class="copy" data-copy="'+esc(s.zh.split(" · ")[0])+'">คัดลอกชื่อจีน</button>'+(s.q?'<a href="https://uri.amap.com/search?keyword='+encodeURIComponent(s.q)+'" target="_blank" rel="noopener">เปิดใน Amap</a>':"")+'<a href="https://www.bing.com/images/search?q='+encodeURIComponent(s.img||s.q||s.zh.split(" · ")[0])+'" target="_blank" rel="noopener">ดูรูปจริง</a></div>';
+  return '<li class="stop'+(s.k?" "+s.k:"")+'" data-stop="'+s.id+'" style="animation-delay:'+(i*80)+'ms"><div class="when">'+esc(s.w)+'</div><div class="card"><span class="cstk">'+stk(s.st,48,i%2?8:-8)+'</span>'+heartBtn(s.id)+'<h3>'+esc(s.h)+'</h3>'+photo(s.id)+'<p>'+esc(s.p)+'</p>'+zh+'<div class="tags">'+tags+'</div>'+ptip(s.id)+shots(s.id)+'</div></li>';}).join("")+'</ol>';
+ if(d.alt)h+='<div class="alt"><b>'+esc(d.alt[0])+'</b> '+esc(d.alt[1])+'</div>';
+ v.innerHTML=h;v.setAttribute("aria-labelledby","tab-"+d.id);
+ store("dl-day",String(cur));if(typeof markNow==="function")markNow();paintShots();}
+function select(i){cur=Math.max(0,Math.min(DAYS.length-1,i));renderTickets();renderDay();
+ var t=document.getElementById("tab-"+DAYS[cur].id);if(t&&t.scrollIntoView)t.scrollIntoView({block:"nearest",inline:"center"});}
+
+document.addEventListener("click",function(e){
+ var t=e.target.closest("[data-i]");if(t){select(+t.dataset.i);return;}
+ var hb=e.target.closest("[data-heart]");if(hb){toggle(hb.dataset.heart,hb);return;}
+ if(e.target.closest("#prev")){select(cur-1);return;}
+ if(e.target.closest("#next")){select(cur+1);return;}
+ var cp=e.target.closest("[data-copy]");if(cp){var txt=cp.dataset.copy,label=cp.textContent;
+  var done=function(){cp.textContent="คัดลอกแล้ว";setTimeout(function(){cp.textContent=label;},1500);};
+  try{navigator.clipboard.writeText(txt).then(done,function(){selectText(cp.previousElementSibling);});}catch(err){selectText(cp.previousElementSibling);}}
+});
+function selectText(el){try{var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);}catch(e){}}
+document.getElementById("tickets").addEventListener("keydown",function(e){if(e.key==="ArrowRight")select(cur+1);if(e.key==="ArrowLeft")select(cur-1);});
+function jump(id){document.getElementById(id).scrollIntoView({behavior:"smooth"});}
+document.getElementById("go").addEventListener("click",function(){jump("plan");});
+document.getElementById("go-budget").addEventListener("click",function(){jump("budget-sec");});
+document.getElementById("go-food").addEventListener("click",function(){jump("food-sec");});
+
+/* food */
+document.getElementById("foodlist").innerHTML=FOOD.map(function(f,i){return '<div class="food">'+stk(f.s,40,i%2?8:-8)+'<div><b>'+esc(f.n)+'</b><span>'+esc(f.z)+'</span><div>'+esc(f.w)+'</div></div></div>';}).join("");
+var spinning=false;
+document.getElementById("spin").addEventListener("click",function(){if(spinning)return;spinning=true;
+ var roul=document.getElementById("roul");roul.classList.add("spinning");
+ var slot=document.getElementById("slot");slot.classList.add("spin");var n=0,last=-1,steps=14;
+ (function step(){var i;do{i=Math.floor(Math.random()*FOOD.length);}while(i===last);last=i;var f=FOOD[i];
+  slot.innerHTML='<div class="name">'+esc(f.n)+'</div><div class="zhn">'+esc(f.z)+'</div><div class="why">'+esc(f.w)+'</div>';
+  if(++n<steps)setTimeout(step,50+n*14);else{slot.classList.remove("spin");roul.classList.remove("spinning");spinning=false;}})();});
+
+/* today mode: works in Dalian time (UTC+8); ?now=2026-12-31T15:10 simulates a moment for testing */
+var DDATE={d28:"2026-12-28",d29:"2026-12-29",d30:"2026-12-30",d31:"2026-12-31",d01:"2027-01-01"};
+var START={hotel:"14:00",russia:"15:30",zhongshan:"17:00",dongguan:"18:00",feiniu:"19:00",dimsum:"09:00",nanshan:"10:30",xian:"14:00",mall:"16:30",kbbq:"18:30",tram:"10:30",wharf:"12:30",lingjiao:"15:00",xinghai:"13:00",kuahai:"14:00",ride:"15:30",venice:"17:30",countdown:"21:00",fishmarket:"10:00"};
+var SUNSET=16*60+35;
+function hm(s){var p=s.split(":");return +p[0]*60+ +p[1];}
+function dlNow(){var q=/[?&]now=(\d{4}-\d\d-\d\d)T(\d\d):(\d\d)/.exec(location.search);
+ if(q)return {date:q[1],mins:+q[2]*60+ +q[3]};
+ var d=new Date(Date.now()+8*3600e3);return {date:d.toISOString().slice(0,10),mins:d.getUTCHours()*60+d.getUTCMinutes()};}
+function tripDayIndex(){var n=dlNow();for(var i=0;i<DAYS.length;i++)if(DDATE[DAYS[i].id]===n.date)return i;return -1;}
+function dur(m){var h=Math.floor(m/60),mm=m%60;return (h?h+" ชม. ":"")+mm+" นาที";}
+function markNow(){var v=document.getElementById("dayview");if(!v)return;var old=document.getElementById("todaybar");if(old)old.remove();
+ var ti=tripDayIndex();if(ti<0)return;
+ var n=dlNow(),day=DAYS[ti],bar=document.createElement("div");bar.className="todaybar";bar.id="todaybar";bar.setAttribute("aria-live","polite");
+ var nowS=null,nextS=null;day.stops.forEach(function(s){var t=START[s.id]?hm(START[s.id]):null;if(t===null)return;if(t<=n.mins)nowS=s;else if(!nextS)nextS=s;});
+ var sun=SUNSET-n.mins,sunTxt=sun>0?(sun<=95?"ถึงเวลาไปจุดชมพระอาทิตย์ตกแล้ว อีก "+dur(sun)+" (16:35)":"พระอาทิตย์ตกอีก "+dur(sun)+" (16:35)"):"ฟ้ามืดแล้ว เที่ยวแบบไฟกลางคืนต่อได้";
+ var html='<span class="tb-k">วันนี้ · '+esc(day.d)+'</span>';
+ if(cur!==ti){html+='<div class="tb-row">ตอนนี้กำลังดูวันอื่นอยู่</div><div class="tb-act"><button data-today="go">กลับไปดูแผนวันนี้</button></div>';}
+ else{html+='<div class="tb-row"><span>ตอนนี้</span><b>'+esc(nowS?nowS.h:"ยังไม่ถึงที่แรก")+'</b></div>'+
+  (nextS?'<div class="tb-row"><span>ถัดไป</span><b>'+esc(nextS.h)+'</b><span>ราว '+START[nextS.id]+' น. (อีก '+dur(hm(START[nextS.id])-n.mins)+')</span></div>':'<div class="tb-row"><span>ถัดไป</span><b>จบแผนวันนี้แล้ว พักผ่อนได้</b></div>')+
+  '<div class="tb-sun'+(sun>0&&sun<=95?" go":"")+'">'+sunTxt+'</div>'+
+  '<div class="tb-act">'+(nowS?'<button data-today="'+nowS.id+'">ไปที่การ์ด "ตอนนี้"</button>':'')+(nextS&&nextS.id in TAXI&&TAXI[nextS.id]?'<button data-taxi="'+nextS.id+'">การ์ดแท็กซี่ไปที่ถัดไป</button>':'')+'</div>';}
+ bar.innerHTML=html;
+ var head=v.querySelector(".dayhead");if(head)head.insertAdjacentElement("afterend",bar);else v.prepend(bar);
+ v.querySelectorAll(".stop").forEach(function(li){li.classList.remove("now","next","past");var t=li.querySelector(".nowtag");if(t)t.remove();});
+ if(cur===ti){day.stops.forEach(function(s){var li=v.querySelector('[data-stop="'+s.id+'"]');if(!li)return;var cls=s===nowS?"now":s===nextS?"next":(START[s.id]&&hm(START[s.id])<=n.mins?"past":"");
+  if(cls){li.classList.add(cls);if(cls!=="past"){var tag=document.createElement("span");tag.className="nowtag";tag.textContent=cls==="now"?"ตอนนี้":"ถัดไป";li.querySelector(".card").prepend(tag);}}});}
+}
+document.addEventListener("click",function(e){var b=e.target.closest("[data-today]");if(!b)return;
+ if(b.dataset.today==="go"){select(tripDayIndex());document.getElementById("dayview").scrollIntoView({behavior:"smooth"});return;}
+ var li=document.querySelector('[data-stop="'+b.dataset.today+'"]');if(li)li.scrollIntoView({behavior:"smooth",block:"center"});});
+setInterval(markNow,60000);
+document.addEventListener("visibilitychange",function(){if(!document.hidden)markNow();});
+
+/* live exchange rate (falls back to the saved or typed rate when offline or blocked) */
+(function(){
+ var inp=document.getElementById("rate"),note=document.getElementById("rate-note"),btn=document.getElementById("rate-live");
+ var cny=document.getElementById("fx-cny"),thb=document.getElementById("fx-thb");
+ function r(){var x=parseFloat(inp.value);return x>0?x:5;}
+ function fmt2(n){return (Math.round(n*100)/100).toLocaleString("th-TH",{maximumFractionDigits:2});}
+ function conv(from){if(from==="cny"){thb.value=cny.value===""?"":(Math.round(parseFloat(cny.value)*r()*100)/100);}else{cny.value=thb.value===""?"":(Math.round(parseFloat(thb.value)/r()*100)/100);}}
+ cny.addEventListener("input",function(){conv("cny");});thb.addEventListener("input",function(){conv("thb");});
+ function apply(rate,date,src){inp.value=(Math.round(rate*100)/100).toFixed(2);store("dl-rate",inp.value);renderBudget();inp.dispatchEvent(new Event("input"));conv("cny");
+  note.textContent="เรตจริง ณ "+date+" · "+src;btn.hidden=true;}
+ inp.addEventListener("input",function(e){if(!e.isTrusted)return;store("dl-rate-manual","1");note.textContent="ใช้เรตที่พิมพ์เอง";btn.hidden=false;conv("cny");});
+ btn.addEventListener("click",function(){store("dl-rate-manual","0");fetchRate(true);});
+ function cached(){try{return JSON.parse(store("dl-rate-live")||"null");}catch(e){return null;}}
+ function fetchRate(force){
+  var c=cached();if(c&&store("dl-rate-manual")!=="1")apply(c.rate,c.date,c.src+(navigator.onLine===false?" (ออฟไลน์)":""));
+  if(store("dl-rate-manual")==="1"&&!force){note.textContent="ใช้เรตที่พิมพ์เอง";btn.hidden=false;return;}
+  if(!window.fetch)return;
+  fetch("https://open.er-api.com/v6/latest/CNY").then(function(x){return x.json();}).then(function(j){
+    var rate=j&&j.rates&&j.rates.THB;if(!(rate>0))throw 0;var d=new Date(j.time_last_update_unix*1000);
+    var o={rate:rate,date:d.getDate()+"/"+(d.getMonth()+1)+"/"+d.getFullYear(),src:"ExchangeRate-API"};store("dl-rate-live",JSON.stringify(o));apply(o.rate,o.date,o.src);})
+  .catch(function(){if(!cached())note.textContent="ดึงเรตล่าสุดไม่ได้ ใช้ค่าประมาณไปก่อน";});}
+ fetchRate(false);
+})();
+
+/* taxi card + phrase cards */
+var TAXI={hotel:"大连市中山区普照街50号 国泰港汇中心",russia:"大连 俄罗斯风情街",zhongshan:"大连 中山广场",dongguan:"大连 东关街",feiniu:"飛牛町 日料烧鸟酒场（东关街店）",nanshan:"大连 南山风情街",xian:"大连 西安路",mall:"大连 恒隆广场",wharf:"老虎滩 渔人码头",lingjiao:"大连 菱角湾",xinghai:"大连 星海广场",kuahai:"飞向海边 咖啡（大连森林动物园 南门附近）",dimsum:"小城粥道 解放广场店",kbbq:"西安路 喜三胖韩式自助烤肉",ride:"星海公园 游乐园",venice:"大连 东港 东方水城",countdown:"东港 音乐喷泉广场",fishmarket:"澳深鱼市（竹青街店）"};
+var PHRASES=[["不要辣","ไม่เอาเผ็ด"],["买单","เช็กบิล"],["洗手间在哪里？","ห้องน้ำอยู่ไหน"],["多少钱？","ราคาเท่าไหร่"],["可以用支付宝吗？","จ่าย Alipay ได้ไหม"],["请带我去这里","ช่วยพาไปที่นี่"],["我不会说中文","พูดภาษาจีนไม่ได้"],["请帮我们拍照","ช่วยถ่ายรูปให้หน่อย"],["谢谢","ขอบคุณ"]];
+document.getElementById("phrases").innerHTML=PHRASES.map(function(p,i){return '<button class="phr" data-phr="'+i+'"><b>'+esc(p[0])+'</b><span>'+esc(p[1])+'</span></button>';}).join("");
+var big=document.createElement("div");big.id="bigcard";big.hidden=true;big.setAttribute("role","dialog");big.setAttribute("aria-modal","true");big.setAttribute("aria-label","การ์ดภาษาจีนเต็มจอ");document.body.appendChild(big);
+var wake=null,lastFocus=null;
+function showBig(hint,pre,text,th){lastFocus=document.activeElement;
+ big.innerHTML='<button class="bc-close">ปิด</button><span class="bc-hint">'+esc(hint)+'</span>'+(pre?'<div class="bc-pre" lang="zh">'+esc(pre)+'</div>':'')+'<div class="bc-big" lang="zh">'+esc(text)+'</div><div class="bc-th">'+esc(th)+'</div><div class="bc-tap">แตะที่ไหนก็ได้เพื่อปิด</div>';
+ big.hidden=false;document.documentElement.style.overflow="hidden";big.querySelector(".bc-close").focus();
+ try{if(navigator.wakeLock)navigator.wakeLock.request("screen").then(function(w){wake=w;},function(){});}catch(e){}}
+function hideBig(){big.hidden=true;document.documentElement.style.overflow="";try{if(wake)wake.release();}catch(e){}wake=null;if(lastFocus&&lastFocus.focus)lastFocus.focus();}
+big.addEventListener("click",hideBig);
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!big.hidden)hideBig();});
+document.addEventListener("click",function(e){
+ var t=e.target.closest("[data-taxi]");if(t){var id=t.dataset.taxi,dest=TAXI[id];
+  if(dest)showBig("ยื่นให้คนขับดู","请带我去",dest,NAMES[id]);
+  else showBig("ยังไม่ได้ใส่ชื่อโรงแรม","请带我去酒店","（酒店名称）","จองโรงแรมแล้วบอก Claude ให้ใส่ชื่อจีนของโรงแรมตรงนี้");return;}
+ var p=e.target.closest("[data-phr]");if(p){var x=PHRASES[+p.dataset.phr];showBig("ยื่นให้คนจีนอ่าน","",x[0],x[1]);}
+});
+
+/* side section menu + back to top */
+var NAV=[["top","plane","กลับขึ้นบนสุด"],["plan","pin","แผนรายวัน"],["budget-sec","suitcase","งบ"],["prep-sec","star","ก่อนบิน"],["picks-sec","heart","หัวใจของเรา"],["food-sec","bowl","กินอะไรดี"],["album-sec","camera","อัลบั้ม"],["expense-sec","bag","ค่าใช้จ่าย"],["ideas-sec","star","ไอเดียเพิ่ม"],["tips-sec","snow","ข้อควรรู้"],["pack-sec","camera","เช็กลิสต์"]];
+function navLinks(withLabel){return NAV.map(function(n,i){return (i===1?'<hr>':'')+'<a href="#'+n[0]+'" data-go="'+n[0]+'" aria-label="'+n[2]+'">'+icon(n[1])+(withLabel?'<span>'+n[2]+'</span>':'<span class="lb">'+n[2]+'</span>')+'</a>';}).join("");}
+var side=document.createElement("nav");side.className="sidenav";side.setAttribute("aria-label","ไปยังส่วนต่าง ๆ");side.innerHTML=navLinks(false);document.body.appendChild(side);
+var fab=document.createElement("button");fab.className="fab hide";fab.setAttribute("aria-label","เมนูไปยังส่วนต่าง ๆ");fab.setAttribute("aria-expanded","false");fab.innerHTML=icon("pin");document.body.appendChild(fab);
+var sheetNav=document.createElement("nav");sheetNav.className="navsheet";sheetNav.hidden=true;sheetNav.setAttribute("aria-label","ไปยังส่วนต่าง ๆ");sheetNav.innerHTML=navLinks(true);document.body.appendChild(sheetNav);
+function closeNav(){sheetNav.hidden=true;fab.setAttribute("aria-expanded","false");fab.innerHTML=icon("pin");}
+fab.addEventListener("click",function(e){e.stopPropagation();if(sheetNav.hidden){sheetNav.hidden=false;fab.setAttribute("aria-expanded","true");fab.textContent="✕";}else closeNav();});
+document.addEventListener("click",function(e){if(!sheetNav.hidden&&!e.target.closest(".navsheet")&&e.target!==fab)closeNav();var a=e.target.closest("[data-go]");if(!a)return;e.preventDefault();closeNav();
+ if(a.dataset.go==="top")window.scrollTo({top:0,behavior:"smooth"});else{var t=document.getElementById(a.dataset.go);if(t)t.scrollIntoView({behavior:"smooth",block:"start"});}});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!sheetNav.hidden){closeNav();fab.focus();}});
+var heroEl=document.querySelector(".hero");
+function onScroll(){var past=heroEl.getBoundingClientRect().bottom<80;fab.classList.toggle("hide",!past&&sheetNav.hidden);}
+window.addEventListener("scroll",onScroll,{passive:true});onScroll();
+function setOn(id){document.querySelectorAll("[data-go]").forEach(function(a){a.classList.toggle("on",a.dataset.go===id);});}
+if("IntersectionObserver" in window){
+ var spy=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting)setOn(en.target.dataset.spy);});},{rootMargin:"-35% 0px -60% 0px"});
+ [["top",heroEl],["plan",document.getElementById("dayview")],["budget-sec"],["prep-sec"],["picks-sec"],["food-sec"],["album-sec"],["expense-sec"],["ideas-sec"],["tips-sec"],["pack-sec"]].forEach(function(p){var el=p[1]||document.getElementById(p[0]);if(el){el.dataset.spy=p[0];spy.observe(el);}});
+}
+setOn("top");
+
+/* checklist + prep */
+var ck=document.getElementById("check");
+ck.innerHTML=PACK.map(function(p,i){return '<li><label><input type="checkbox" id="pk'+i+'"><span>'+esc(p)+'</span></label></li>';}).join("");
+function bar(){var all=ck.querySelectorAll("input"),n=0;all.forEach(function(c){if(c.checked)n++;});document.getElementById("bar").style.width=(n/all.length*100)+"%";}
+ck.querySelectorAll("input").forEach(function(c){if(store("dl-"+c.id)==="1")c.checked=true;c.addEventListener("change",function(){store("dl-"+c.id,c.checked?"1":"0");bar();});});
+bar();
+document.querySelectorAll("#prep-sec input").forEach(function(c){if(store("dl-"+c.id)==="1")c.checked=true;c.addEventListener("change",function(){store("dl-"+c.id,c.checked?"1":"0");});});
+
+/* boot */
+var saved=parseInt(store("dl-day"),10);if(!isNaN(saved)&&saved>=0&&saved<DAYS.length)cur=saved;
+var todayIdx=tripDayIndex();if(todayIdx>=0)cur=todayIdx;
+try{var lh=JSON.parse(store("dl-hearts")||"{}");if(lh&&typeof lh==="object")hearts=lh;}catch(e){}
+renderTickets();renderDay();renderPicks();
+
+function localMode(msg){db=null;me="local";try{hearts=JSON.parse(store("dl-hearts")||"{}")||{};}catch(e){hearts={};}refreshHearts();setSync(msg);}
+/* ---------- shared hearts via Supabase (GitHub Pages build) ---------- */
+var SB_URL="https://kkacogmxnimcwinkmany.supabase.co", SB_KEY="sb_publishable_VMIQbo31AE8Ncqco4AR5MA_3Jj3j3w4";
+var WHO_NAMES={a:"Jay",b:"Aom"};
+renderPicks=function(){var el=document.getElementById("picks");var ids=Object.keys(hearts).filter(function(k){return counts(k)>0&&NAMES[k];});
+ if(!ids.length){el.innerHTML='<div class="empty">ยังไม่มีใครกดหัวใจ เลือกวันด้านบนแล้วกดหัวใจที่การ์ดสถานที่ที่อยากไป</div>';return;}
+ ids.sort(function(a,b){return counts(b)-counts(a);});
+ el.innerHTML=ids.map(function(k){var both=counts(k)>=2;var by=Object.keys(hearts[k]).sort().map(function(w){return '<span class="nm '+w+'">'+esc(WHO_NAMES[w]||w)+'</span>';}).join(" ");
+  return '<span class="pick'+(both?" both":"")+'">'+by+' '+esc(NAMES[k])+'</span>';}).join("");};
+var who=store("dl-who"); if(who!=="a"&&who!=="b")who=null;
+var CODE=store("dl-code")||"";
+me=who||"none";
+var sb=null;
+try{ if(window.supabase&&window.supabase.createClient) sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false}}); }catch(e){ sb=null; }
+/* writes carry the trip code in a header; the database only accepts adds and deletes with the right code */
+var _w=null,_wk=null;
+function W(){if(!sb||!CODE)return null;if(_wk!==CODE){_w=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false},global:{headers:{"x-trip-code":CODE}}});_wk=CODE;}return _w;}
+function badCode(err){return err&&(err.code==="42501"||err.code==="PGRST301"||/row-level security/i.test(err.message||""));}
+
+function whoLine(){return (who?("คุณคือ "+WHO_NAMES[who]+" · "):"")+(CODE?"":"ดูอย่างเดียว (ยังไม่ได้ใส่รหัสทริป) · ");}
+function load(){
+ if(!sb)return;
+ sb.from("hearts").select("place,who").then(function(r){
+  if(r.error){setSync(whoLine()+"โหลดหัวใจไม่ได้ ("+(r.error.code||"error")+") ลองเปิดหน้านี้ใหม่");return;}
+  var h={};(r.data||[]).forEach(function(x){(h[x.place]=h[x.place]||{})[x.who]=1;});
+  hearts=h;refreshHearts();setSync(whoLine()+"หัวใจซิงค์กับอีกคนแบบเรียลไทม์");
+ },function(){setSync(whoLine()+"ต่ออินเทอร์เน็ตไม่ได้ ลองใหม่อีกครั้ง");});
+}
+
+/* who-am-i + trip code sheet */
+var sheet=document.createElement("div");
+sheet.id="whoSheet";sheet.hidden=true;
+sheet.innerHTML='<form class="ws-card" role="dialog" aria-modal="true" aria-labelledby="ws-t" id="ws-form">'+
+ '<b id="ws-t">คุณคือใคร?</b><span>เลือกครั้งเดียว เครื่องนี้จะจำไว้</span>'+
+ '<label class="ws-l" for="ws-code">รหัสทริป</label><input id="ws-code" class="ws-in" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" placeholder="รหัสที่ Jay กับ Aom ตั้งไว้">'+
+ '<span class="ws-err" id="ws-err" aria-live="polite"></span>'+
+ '<div class="ws-row"><button class="btn pink" type="button" data-who="a">Jay</button><button class="btn yellow" type="button" data-who="b">Aom</button></div>'+
+ '<button class="ws-x" type="button" data-who="x">ไว้ทีหลัง ดูอย่างเดียวก่อน</button></form>';
+document.body.appendChild(sheet);
+var css=document.createElement("style");
+css.textContent='#whoSheet{position:fixed;inset:0;z-index:50;display:grid;place-items:end center;background:rgba(59,47,69,.35);padding:16px max(16px,env(safe-area-inset-left,0px)) calc(16px + env(safe-area-inset-bottom,0px))}#whoSheet[hidden]{display:none!important}.ws-card{background:var(--surface);color:var(--ink);border-radius:24px;padding:20px;width:min(420px,100%);display:grid;gap:10px;box-shadow:0 10px 30px rgba(59,47,69,.3)}.ws-card b{font-family:var(--f-display);font-size:22px}.ws-card span{color:var(--muted);font-size:14px}.ws-l{font-size:13px;font-weight:600;color:var(--muted)}.ws-in{font:inherit;font-size:16px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}.ws-card .ws-err{color:var(--k-red);font-weight:600;min-height:0}.ws-row{display:flex;gap:10px}.ws-row .btn{flex:1;font-size:17px;padding:12px}.ws-x{border:0;background:none;color:var(--muted);font-size:14px;padding:6px}';
+document.head.appendChild(css);
+var pending=null;
+function askWho(then,errText){pending=then;var inp=document.getElementById("ws-code");inp.value=CODE;document.getElementById("ws-err").textContent=errText||"";sheet.hidden=false;(CODE?sheet.querySelector('[data-who="'+(who||"a")+'"]'):inp).focus();}
+sheet.addEventListener("submit",function(e){e.preventDefault();});
+sheet.addEventListener("click",function(e){var b=e.target.closest("[data-who]");if(!b&&e.target!==sheet)return;
+ var v=b?b.dataset.who:"x";
+ if(v==="a"||v==="b"){var c=document.getElementById("ws-code").value.trim();
+  if(!c){document.getElementById("ws-err").textContent="ใส่รหัสทริปก่อน";document.getElementById("ws-code").focus();return;}
+  if(!/^[\x20-\x7e]+$/.test(c)){document.getElementById("ws-err").textContent="รหัสต้องเป็นตัวอักษรภาษาอังกฤษหรือตัวเลข";return;}
+  CODE=c;store("dl-code",c);who=v;me=v;store("dl-who",v);sheet.hidden=true;refreshHearts();load();var p=pending;pending=null;if(p)p();}
+ else{sheet.hidden=true;pending=null;load();}});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!sheet.hidden){sheet.hidden=true;pending=null;}});
+
+/* change-who link next to sync line */
+var syncEl=document.getElementById("sync");
+var chg=document.createElement("button");chg.className="copy";chg.textContent="เปลี่ยนชื่อหรือรหัส";chg.style.marginLeft="8px";
+chg.addEventListener("click",function(){askWho(null);});
+syncEl.insertAdjacentElement("afterend",chg);
+
+toggle=function(id,btn){
+ if(!who||!CODE){askWho(function(){var nb=document.querySelector('[data-heart="'+id+'"]');toggle(id,nb||btn);});return;}
+ var on=mine(id);
+ if(!hearts[id])hearts[id]={};if(on)delete hearts[id][who];else hearts[id][who]=1;
+ if(btn){btn.classList.remove("pop");void btn.offsetWidth;btn.classList.add("pop");}
+ refreshHearts();
+ var w=W();
+ if(!w){store("dl-hearts",JSON.stringify(hearts));return;}
+ var q=on?w.from("hearts").delete().eq("place",id).eq("who",who).select("place")
+         :w.from("hearts").upsert({place:id,who:who},{onConflict:"place,who",ignoreDuplicates:true});
+ q.then(function(r){
+   if(badCode(r.error)||(on&&!r.error&&(!r.data||!r.data.length))){load();askWho(null,"รหัสทริปไม่ถูกต้อง ลองใส่ใหม่");return;}
+   if(r.error){setSync(whoLine()+"บันทึกหัวใจไม่สำเร็จ ("+(r.error.code||"error")+") ลองกดใหม่");load();}},
+  function(){setSync(whoLine()+"ต่ออินเทอร์เน็ตไม่ได้ หัวใจยังไม่ถูกบันทึก");load();});
+};
+
+if(!sb){
+ try{hearts=JSON.parse(store("dl-hearts")||"{}")||{};}catch(e){hearts={};}
+ refreshHearts();setSync("โหลดระบบซิงค์ไม่ได้ ตอนนี้หัวใจจำไว้ในเครื่องนี้");
+}else{
+ hearts={};refreshHearts();setSync(whoLine()+"กำลังโหลดหัวใจ...");
+ load();
+ try{sb.channel("hearts-live").on("postgres_changes",{event:"*",schema:"public",table:"hearts"},function(){load();}).subscribe();}catch(e){}
+ document.addEventListener("visibilitychange",function(){if(!document.hidden)load();});
+}
+
+/* ---------- shared expenses via Supabase ---------- */
+(function(){
+var xcss=document.createElement("style");
+xcss.textContent='.xsum{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:12px}.xsum b{font-family:var(--f-display);font-size:clamp(28px,7vw,40px);color:var(--accent);font-variant-numeric:tabular-nums}.xsum span{color:var(--muted);font-size:14px}.xsettle{font-size:15px;display:grid;gap:4px}.xsettle .who{display:flex;justify-content:space-between;gap:10px;font-variant-numeric:tabular-nums}.xsettle .res{margin-top:6px;font-family:var(--f-display);font-weight:700;color:var(--ok)}'+
+'.xform{margin-top:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 16px}.xrow{display:grid;gap:4px;min-width:0}.xrow label,.xlbl{font-size:13px;font-weight:600;color:var(--muted)}.xrow input[type=number],.xrow input[type=text],.xrow select{font:inherit;font-size:16px;padding:9px 12px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);width:100%;min-width:0}'+
+'.xwho{display:flex;gap:8px}.xwho label{flex:1;cursor:pointer}.xwho input{position:absolute;opacity:0;pointer-events:none}.xwho span{display:block;text-align:center;padding:9px;border-radius:12px;border:2px solid var(--line);font-family:var(--f-display);font-weight:700;color:var(--ink)}.xwho input:checked+span{background:var(--k-pink);border-color:var(--k-pink);color:var(--k-white)}.xwho input:focus-visible+span{outline:3px solid var(--accent);outline-offset:2px}'+
+'.xactions{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:12px}.xmsg{font-size:14px;color:var(--muted)}'+
+'.xlist{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px}.xday{font-family:var(--f-display);font-weight:700;font-size:14px;color:var(--muted);margin-top:8px}.xitem{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:10px 12px}.xitem .n{min-width:0;overflow-wrap:anywhere}.xitem .n small{display:block;color:var(--muted);font-size:12px}.xitem .a{font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}.xdel{border:0;background:var(--bg);color:var(--muted);border-radius:999px;width:32px;height:32px;font-size:16px}.xempty{color:var(--muted);border:2px dashed var(--line);border-radius:16px;padding:14px;background:var(--surface)}';
+document.head.appendChild(xcss);
+
+var CAT={food:["อาหาร","var(--k-yellow)"],transport:["เดินทาง","var(--k-mint)"],fun:["กิจกรรมและคาเฟ่","var(--k-pink)"],shop:["ชอปปิงและของฝาก","var(--k-orange)"],stay:["ที่พัก","var(--k-blue)"]};
+var NAMES2={a:"Jay",b:"Aom"};
+var BUDGET_CNY=BUDGET.reduce(function(s,b){return s+b.cny;},0);
+var DATES=[["2026-12-27","27 ธ.ค. (ก่อนบิน)"],["2026-12-28","28 ธ.ค."],["2026-12-29","29 ธ.ค."],["2026-12-30","30 ธ.ค."],["2026-12-31","31 ธ.ค."],["2027-01-01","1 ม.ค."]];
+var rows=[];
+var ds=document.getElementById("x-date");
+ds.innerHTML=DATES.map(function(d){return '<option value="'+d[0]+'">'+d[1]+'</option>';}).join("");
+var today=new Date();var iso=today.getFullYear()+"-"+String(today.getMonth()+1).padStart(2,"0")+"-"+String(today.getDate()).padStart(2,"0");
+ds.value=DATES.some(function(d){return d[0]===iso;})?iso:"2026-12-28";
+var myWho=store("dl-who");if(myWho==="b")document.getElementById("x-paid-b").checked=true;
+
+function money(n){return (Math.round(n*100)/100).toLocaleString("th-TH",{maximumFractionDigits:2});}
+function rate(){var r=parseFloat(document.getElementById("rate").value);return r>0?r:5;}
+function render(){
+ var tot=0,by={a:0,b:0},cat={};
+ rows.forEach(function(r){var v=Number(r.amount)||0;tot+=v;by[r.paid_by]=(by[r.paid_by]||0)+v;cat[r.category]=(cat[r.category]||0)+v;});
+ var left=BUDGET_CNY-tot;
+ document.getElementById("x-sum").innerHTML='<b>'+money(tot)+' ¥</b><span>จากงบ '+money(BUDGET_CNY)+' ¥ · '+(left>=0?'เหลือ '+money(left)+' ¥':'เกินงบ '+money(-left)+' ¥')+' · ~'+money(tot*rate())+' ฿</span>';
+ var keys=Object.keys(CAT);
+ document.getElementById("x-bar").innerHTML=tot>0?keys.map(function(k){return cat[k]?'<i title="'+CAT[k][0]+'" style="width:'+(cat[k]/Math.max(tot,BUDGET_CNY)*100)+'%;background:'+CAT[k][1]+'"></i>':'';}).join(""):'';
+ var half=tot/2,diff=by.a-half,res;
+ if(tot===0)res="ยังไม่มีรายการ";
+ else if(Math.abs(diff)<0.5)res="จ่ายเท่ากันแล้ว ไม่ต้องโอน";
+ else if(diff>0)res="Aom โอนให้ Jay "+money(diff)+" ¥ (~"+money(diff*rate())+" ฿)";
+ else res="Jay โอนให้ Aom "+money(-diff)+" ¥ (~"+money(-diff*rate())+" ฿)";
+ document.getElementById("x-settle").innerHTML='<div class="who"><span><span class="nm a">Jay</span> จ่ายไป</span><span>'+money(by.a)+' ¥</span></div><div class="who"><span><span class="nm b">Aom</span> จ่ายไป</span><span>'+money(by.b)+' ¥</span></div><div class="res">'+esc(res)+'</div>';
+ var list=document.getElementById("x-list");
+ if(!rows.length){list.innerHTML='<li class="xempty">ยังไม่มีรายการ เพิ่มค่าใช้จ่ายแรกได้จากฟอร์มด้านบน</li>';return;}
+ var html="",lastDay="";
+ rows.forEach(function(r){var d=(DATES.filter(function(x){return x[0]===r.spent_on;})[0]||[r.spent_on,r.spent_on])[1];
+  if(d!==lastDay){html+='<li class="xday">'+esc(d)+'</li>';lastDay=d;}
+  html+='<li class="xitem"><div class="n">'+esc(r.note||CAT[r.category][0])+'<small>'+esc(CAT[r.category]?CAT[r.category][0]:r.category)+' · '+esc(NAMES2[r.paid_by]||r.paid_by)+' จ่าย</small></div><span class="a">'+money(Number(r.amount))+' ¥</span><button class="xdel" data-xdel="'+esc(r.id)+'" aria-label="ลบรายการ '+esc(r.note||"")+'">×</button></li>';});
+ list.innerHTML=html;
+}
+function msg(t){document.getElementById("x-msg").textContent=t;}
+function loadX(){if(!sb)return;sb.from("expenses").select("id,amount,note,category,paid_by,spent_on,created_at").order("spent_on",{ascending:true}).order("created_at",{ascending:true}).then(function(r){
+  if(r.error){msg("โหลดรายการไม่ได้ ("+(r.error.code||"error")+")");return;}rows=r.data||[];render();},function(){msg("ต่ออินเทอร์เน็ตไม่ได้");});}
+document.getElementById("rate").addEventListener("input",render);
+document.getElementById("x-form").addEventListener("submit",function(e){e.preventDefault();
+ var f=e.target,amt=parseFloat(f.amt.value),note=f.note.value.trim().slice(0,80),cat=f.cat.value,paid=f.paid.value,date=f.date.value;
+ if(!(amt>0)){msg("ใส่จำนวนเงินก่อน");f.amt.focus();return;}
+ if(!sb){msg("ต่อระบบซิงค์ไม่ได้ ยังบันทึกไม่ได้");return;}
+ if(!CODE){askWho(function(){f.requestSubmit();});return;}
+ var btn=document.getElementById("x-add");btn.disabled=true;msg("กำลังบันทึก...");
+ W().from("expenses").insert({amount:amt,note:note,category:cat,paid_by:paid,spent_on:date}).then(function(r){btn.disabled=false;
+  if(badCode(r.error)){msg("รหัสทริปไม่ถูกต้อง ยังไม่ได้บันทึก");askWho(function(){f.requestSubmit();},"รหัสทริปไม่ถูกต้อง ลองใส่ใหม่");return;}
+  if(r.error){msg("บันทึกไม่สำเร็จ ("+(r.error.code||"error")+") ลองใหม่");return;}
+  msg("บันทึกแล้ว "+money(amt)+" ¥");f.amt.value="";f.note.value="";store("dl-who",paid);loadX();},
+  function(){btn.disabled=false;msg("ต่ออินเทอร์เน็ตไม่ได้ ยังไม่ได้บันทึก ข้อมูลในฟอร์มยังอยู่");});});
+var armed=null;
+document.getElementById("x-list").addEventListener("click",function(e){var b=e.target.closest("[data-xdel]");if(!b||!sb)return;
+ if(armed!==b){if(armed){armed.textContent="×";}armed=b;b.textContent="ลบ?";b.style.width="auto";b.style.padding="0 10px";setTimeout(function(){if(armed===b){b.textContent="×";b.style.width="";b.style.padding="";armed=null;}},3000);return;}
+ armed=null;
+ if(!CODE){b.textContent="×";b.style.width="";b.style.padding="";askWho(null);return;}
+ b.disabled=true;W().from("expenses").delete().eq("id",b.dataset.xdel).select("id").then(function(r){
+   if(badCode(r.error)||(!r.error&&(!r.data||!r.data.length))){msg("รหัสทริปไม่ถูกต้อง ยังไม่ได้ลบ");askWho(null,"รหัสทริปไม่ถูกต้อง ลองใส่ใหม่");loadX();return;}
+   if(r.error)msg("ลบไม่สำเร็จ ("+(r.error.code||"error")+")");loadX();},function(){msg("ต่ออินเทอร์เน็ตไม่ได้ ยังไม่ได้ลบ");b.disabled=false;});});
+render();
+if(sb){loadX();try{sb.channel("expenses-live").on("postgres_changes",{event:"*",schema:"public",table:"expenses"},function(){loadX();}).subscribe();}catch(e){}
+ document.addEventListener("visibilitychange",function(){if(!document.hidden)loadX();});}
+else msg("ต่อระบบซิงค์ไม่ได้ ตอนนี้ยังบันทึกค่าใช้จ่ายไม่ได้");
+})();
+
+/* ---------- shared checklist + ideas board via Supabase ---------- */
+(function(){
+var scss=document.createElement("style");
+scss.textContent='.ckwho{font-style:normal;font-size:11px;font-weight:700;margin-left:6px;padding:0 7px;border-radius:999px;background:var(--k-sky-soft);color:var(--ink);text-decoration:none;display:inline-block}.ckwho.b{background:var(--k-yellow-soft)}.cksync{font-size:13px;color:var(--muted);margin:-8px 0 14px}'+
+'.iform{margin-top:6px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 16px}.iform input[type=url]{font:inherit;font-size:16px;padding:9px 12px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);width:100%;min-width:0}'+
+'.ilist{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.idea{position:relative;background:var(--k-yellow-soft);border-radius:4px 18px 18px 18px;padding:12px 44px 12px 14px;box-shadow:0 4px 0 var(--line);min-width:0;overflow-wrap:anywhere}.idea:nth-child(even){background:var(--k-sky-soft);transform:rotate(.6deg)}.idea:nth-child(odd){transform:rotate(-.6deg)}.idea p{margin:0;font-size:15px}.idea a{font-size:13px;font-weight:600}.idea small{display:block;color:var(--muted);font-size:12px;margin-top:4px}.idea .xdel{position:absolute;top:8px;right:8px}';
+document.head.appendChild(scss);
+var NM={a:"Jay",b:"Aom"};
+
+/* ----- checklist ----- */
+function hid(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}return h.toString(36);}
+var boxes=[].slice.call(document.querySelectorAll("#check input[type=checkbox], #prep-sec input[type=checkbox]"));
+/* stable id from the item text, computed once before any name tag is added */
+boxes.forEach(function(b){b.dataset.ck=b.closest("#prep-sec")?"pr_"+b.id:"pk_"+hid(b.nextElementSibling.textContent.trim());});
+function itemId(inp){return inp.dataset.ck;}
+var ticks={};
+var note=document.createElement("p");note.className="cksync";note.id="ck-sync";
+var packSub=document.querySelector("#pack-sec .sub");if(packSub)packSub.textContent="ติ๊กแล้ว Jay กับ Aom เห็นกัน และมีชื่อบอกว่าใครเป็นคนติ๊ก";
+var prepSub=document.querySelector("#prep-sec .sub");if(prepSub)prepSub.textContent="เหลือเวลาราว 5 สัปดาห์ ติ๊กแล้วอีกคนเห็นด้วย";
+if(packSub)packSub.insertAdjacentElement("afterend",note);
+function paint(){boxes.forEach(function(b){var id=itemId(b),w=ticks[id];b.checked=!!w;var span=b.nextElementSibling;var tag=span.querySelector(".ckwho");
+  if(w){if(!tag){tag=document.createElement("em");span.appendChild(tag);}tag.className="ckwho"+(w==="b"?" b":"");tag.textContent=NM[w]||w;}else if(tag)tag.remove();});
+ if(typeof bar==="function")bar();}
+function loadC(){if(!sb)return;sb.from("checks").select("item,who").then(function(r){if(r.error){note.textContent="โหลดเช็กลิสต์ไม่ได้ ("+(r.error.code||"error")+")";return;}
+  var t={};(r.data||[]).forEach(function(x){t[x.item]=x.who;});ticks=t;paint();note.textContent=CODE?"ซิงค์กับอีกคนแล้ว":"ดูอย่างเดียว ใส่รหัสทริปเพื่อติ๊ก";},function(){note.textContent="ต่ออินเทอร์เน็ตไม่ได้ เช็กลิสต์อาจไม่ใช่ล่าสุด";});}
+boxes.forEach(function(b){b.addEventListener("change",function(){
+ var id=itemId(b),want=b.checked;
+ if(!sb){return;}
+ if(!who||!CODE){b.checked=!want;paint();askWho(function(){b.checked=want;b.dispatchEvent(new Event("change"));});return;}
+ if(want)ticks[id]=who;else delete ticks[id];paint();
+ var w=W();
+ var q=want?w.from("checks").upsert({item:id,who:who},{onConflict:"item",ignoreDuplicates:true}):w.from("checks").delete().eq("item",id).select("item");
+ q.then(function(r){if(badCode(r.error)){askWho(null,"รหัสทริปไม่ถูกต้อง ลองใส่ใหม่");loadC();return;}if(r.error){note.textContent="บันทึกไม่สำเร็จ ("+(r.error.code||"error")+")";}loadC();},
+  function(){note.textContent="ต่ออินเทอร์เน็ตไม่ได้ ยังไม่ได้บันทึก";loadC();});});});
+
+/* ----- ideas ----- */
+var ideas=[];
+function imsg(t){document.getElementById("i-msg").textContent=t;}
+function host(u){try{return new URL(u).hostname.replace(/^www\./,"");}catch(e){return "ลิงก์";}}
+function renderI(){var el=document.getElementById("i-list");
+ if(!ideas.length){el.innerHTML='<li class="xempty">ยังไม่มีไอเดีย แปะอันแรกได้จากฟอร์มด้านบน</li>';return;}
+ el.innerHTML=ideas.map(function(x){var d=new Date(x.created_at);
+  return '<li class="idea"><p>'+esc(x.body)+'</p>'+(x.link&&/^https:\/\//.test(x.link)?'<a href="'+esc(x.link)+'" target="_blank" rel="noopener noreferrer">เปิด '+esc(host(x.link))+'</a>':'')+
+   '<small>'+esc(NM[x.who]||x.who)+' · '+d.getDate()+"/"+(d.getMonth()+1)+'</small><button class="xdel" data-idel="'+esc(x.id)+'" aria-label="ลบไอเดีย">×</button></li>';}).join("");}
+function loadI(){if(!sb)return;sb.from("ideas").select("id,body,link,who,created_at").order("created_at",{ascending:false}).then(function(r){if(r.error){imsg("โหลดไอเดียไม่ได้ ("+(r.error.code||"error")+")");return;}ideas=r.data||[];renderI();},function(){imsg("ต่ออินเทอร์เน็ตไม่ได้");});}
+document.getElementById("i-form").addEventListener("submit",function(e){e.preventDefault();var f=e.target,body=f.body.value.trim().slice(0,200),link=f.link.value.trim();
+ if(!body){imsg("พิมพ์ไอเดียก่อน");return;}
+ if(link&&!/^https:\/\//.test(link)){imsg("ลิงก์ต้องขึ้นต้นด้วย https://");f.link.focus();return;}
+ if(!sb){imsg("ต่อระบบซิงค์ไม่ได้");return;}
+ if(!who||!CODE){askWho(function(){f.requestSubmit();});return;}
+ var btn=document.getElementById("i-add");btn.disabled=true;imsg("กำลังแปะ...");
+ W().from("ideas").insert({body:body,link:link.slice(0,300),who:who}).then(function(r){btn.disabled=false;
+   if(badCode(r.error)){imsg("รหัสทริปไม่ถูกต้อง");askWho(function(){f.requestSubmit();},"รหัสทริปไม่ถูกต้อง ลองใส่ใหม่");return;}
+   if(r.error){imsg("แปะไม่สำเร็จ ("+(r.error.code||"error")+")");return;}
+   imsg("แปะแล้ว");f.body.value="";f.link.value="";loadI();},function(){btn.disabled=false;imsg("ต่ออินเทอร์เน็ตไม่ได้ ข้อความในฟอร์มยังอยู่");});});
+var armedI=null;
+document.getElementById("i-list").addEventListener("click",function(e){var b=e.target.closest("[data-idel]");if(!b||!sb)return;
+ if(armedI!==b){if(armedI)armedI.textContent="×";armedI=b;b.textContent="ลบ?";b.style.width="auto";b.style.padding="0 10px";setTimeout(function(){if(armedI===b){b.textContent="×";b.style.width="";b.style.padding="";armedI=null;}},3000);return;}
+ armedI=null;if(!who||!CODE){askWho(null);return;}
+ b.disabled=true;W().from("ideas").delete().eq("id",b.dataset.idel).select("id").then(function(r){
+   if(badCode(r.error)||(!r.error&&(!r.data||!r.data.length))){askWho(null,"รหัสทริปไม่ถูกต้อง ลองใส่ใหม่");}
+   loadI();},function(){imsg("ต่ออินเทอร์เน็ตไม่ได้ ยังไม่ได้ลบ");b.disabled=false;});});
+
+renderI();
+if(sb){loadC();loadI();
+ try{sb.channel("checks-live").on("postgres_changes",{event:"*",schema:"public",table:"checks"},loadC).subscribe();}catch(e){}
+ try{sb.channel("ideas-live").on("postgres_changes",{event:"*",schema:"public",table:"ideas"},loadI).subscribe();}catch(e){}
+ document.addEventListener("visibilitychange",function(){if(!document.hidden){loadC();loadI();}});}
+else{note.textContent="ต่อระบบซิงค์ไม่ได้ ตอนนี้ติ๊กแล้วจำไว้ในเครื่องนี้";imsg("ต่อระบบซิงค์ไม่ได้");}
+})();
+
+/* ---------- trip album via Supabase Storage ---------- */
+(function(){
+var acss=document.createElement("style");
+acss.textContent='.aform{margin-top:6px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 16px}.afile{position:relative;overflow:hidden;cursor:pointer}.afile input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}.afile:focus-within{outline:3px solid var(--accent);outline-offset:3px}'+
+'.achips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}.achips button{border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:5px 14px;font:inherit;font-size:14px;font-weight:600}.achips button[aria-selected=true]{background:var(--k-pink);border-color:var(--k-pink);color:var(--k-white)}.achips small{opacity:.75;margin-left:4px;font-weight:400}'+
+'.aday{margin-top:22px}.aday h3{font-family:var(--f-display);font-size:20px;margin:0 0 4px;display:flex;align-items:center;gap:8px}.aday h3 span{font-size:14px;color:var(--muted);font-family:inherit;font-weight:400}'+
+'.agrid{list-style:none;padding:8px 0 0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px 14px}'+
+'.apol{background:#fff;padding:8px 8px 10px;border-radius:6px;box-shadow:0 4px 0 var(--line),0 6px 16px rgba(59,47,69,.12);transform:rotate(var(--r,0deg));transition:transform .2s;position:relative}.apol:hover{transform:rotate(0) scale(1.03)}'+
+'.apol button{all:unset;cursor:pointer;display:block;width:100%}.apol button:focus-visible{outline:3px solid var(--accent);outline-offset:4px;border-radius:4px}'+
+'.apol img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:3px;background:var(--k-sky-soft)}.apol .cap{display:block;margin-top:7px;font-size:13px;color:#3b2f45;line-height:1.35;min-height:1.35em;overflow-wrap:anywhere}.apol .nm{position:absolute;top:-8px;right:-6px;font-size:11px;transform:rotate(6deg)}'+
+'.apol::before{content:"";position:absolute;top:-9px;left:50%;width:54px;height:18px;margin-left:-27px;background:rgba(255,210,94,.75);transform:rotate(-3deg);border-radius:2px}.apol:nth-child(3n+2)::before{background:rgba(143,211,255,.75)}.apol:nth-child(3n)::before{background:rgba(255,143,177,.7)}'+
+'.aempty{color:var(--muted);border:2px dashed var(--line);border-radius:16px;padding:16px;background:var(--surface);margin-top:12px}'+
+'#alb{position:fixed;inset:0;z-index:60;background:rgba(30,24,36,.97);display:grid;grid-template-rows:auto 1fr auto;padding:calc(10px + env(safe-area-inset-top,0px)) 12px calc(14px + env(safe-area-inset-bottom,0px));color:#fff}#alb[hidden]{display:none!important}'+
+'#alb .top{display:flex;justify-content:space-between;align-items:center;gap:8px}#alb .top span{font-size:14px;opacity:.85}#alb button{border:0;border-radius:999px;background:rgba(255,255,255,.16);color:#fff;font:inherit;font-size:15px;padding:8px 14px;min-width:44px;min-height:44px}'+
+'#alb .stage{display:grid;place-items:center;min-height:0;position:relative;touch-action:pan-y}#alb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.4)}#alb .prev,#alb .next{position:absolute;top:50%;transform:translateY(-50%)}#alb .prev{left:0}#alb .next{right:0}'+
+'#alb .bot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 12px;padding-top:10px}#alb .bcap{font-size:15px;overflow-wrap:anywhere;min-width:0;flex:1}#alb .del.armed{background:var(--k-red)}';
+document.head.appendChild(acss);
+
+var NMA={a:"Jay",b:"Aom"};
+var ADAYS=[["d27","27 ธ.ค.","วันบิน"],["d28","28 ธ.ค.","ถึงต้าเหลียน"],["d29","29 ธ.ค.","คาเฟ่และชอปปิง"],["d30","30 ธ.ค.","รถรางและท่าเรือ"],["d31","31 ธ.ค.","เคานต์ดาวน์"],["d01","1 ม.ค.","วันกลับ"]];
+var ADATE={d27:"2026-12-27",d28:"2026-12-28",d29:"2026-12-29",d30:"2026-12-30",d31:"2026-12-31",d01:"2027-01-01"};
+var photos=[],filter="all",view=[],idx=0;
+var daySel=document.getElementById("a-day"),fileIn=document.getElementById("a-file"),msgEl=document.getElementById("a-msg");
+daySel.innerHTML=ADAYS.map(function(d){return '<option value="'+d[0]+'">'+d[1]+' · '+d[2]+'</option>';}).join("");
+(function(){var n=dlNow();for(var k in ADATE)if(ADATE[k]===n.date){daySel.value=k;return;}daySel.value=n.date>"2027-01-01"?"d01":"d28";})();
+function amsg(t){msgEl.textContent=t;}
+function url(p){return sb?sb.storage.from("album").getPublicUrl(p).data.publicUrl:"";}
+function rot(id){var h=0;for(var i=0;i<id.length;i++)h=(h*31+id.charCodeAt(i))|0;return ((Math.abs(h)%7)-3)*0.8;}
+
+function render(){
+ var counts={};photos.forEach(function(p){counts[p.day]=(counts[p.day]||0)+1;});
+ document.getElementById("a-chips").innerHTML='<button type="button" role="tab" data-af="all" aria-selected="'+(filter==="all")+'">ทั้งหมด<small>'+photos.length+'</small></button>'+
+  ADAYS.filter(function(d){return counts[d[0]];}).map(function(d){return '<button type="button" role="tab" data-af="'+d[0]+'" aria-selected="'+(filter===d[0])+'">'+d[1]+'<small>'+counts[d[0]]+'</small></button>';}).join("");
+ var book=document.getElementById("a-book");
+ if(!photos.length){book.innerHTML='<div class="aempty">ยังไม่มีรูปในอัลบั้ม ระหว่างเที่ยวถ่ายแล้วกด "เลือกรูปแล้วอัปโหลด" ได้เลย เลือกทีละหลายรูปได้</div>';view=[];return;}
+ view=[];var html="";
+ ADAYS.forEach(function(d){if(filter!=="all"&&filter!==d[0])return;var list=photos.filter(function(p){return p.day===d[0];});if(!list.length)return;
+  html+='<div class="aday"><h3>'+d[1]+' <span>'+d[2]+' · '+list.length+' รูป</span></h3><ul class="agrid">';
+  list.forEach(function(p){var i=view.length;view.push(p);
+   html+='<li class="apol" style="--r:'+rot(p.id)+'deg">'+(p.who?'<span class="nm '+p.who+'">'+NMA[p.who]+'</span>':'')+'<button type="button" data-ai="'+i+'" aria-label="เปิดรูป '+esc(p.caption||d[1])+'"><img loading="lazy" decoding="async" src="'+esc(url(p.path))+'" alt="'+esc(p.caption||"รูปทริปวันที่ "+d[1])+'"'+(p.w?' width="'+p.w+'" height="'+p.h+'"':'')+'><span class="cap">'+esc(p.caption||"")+'</span></button></li>';});
+  html+='</ul></div>';});
+ book.innerHTML=html;
+}
+document.getElementById("a-chips").addEventListener("click",function(e){var b=e.target.closest("[data-af]");if(!b)return;filter=b.dataset.af;render();});
+
+function loadA(){if(!sb)return;sb.from("photos").select("id,day,path,who,caption,w,h,created_at").order("created_at",{ascending:true}).then(function(r){
+ if(r.error){amsg("โหลดอัลบั้มไม่ได้ ("+(r.error.code||"error")+")");return;}photos=r.data||[];if(filter!=="all"&&!photos.some(function(p){return p.day===filter;}))filter="all";render();if(!lb.hidden)show();},function(){amsg("ต่ออินเทอร์เน็ตไม่ได้ ยังโหลดอัลบั้มไม่ได้");});}
+
+/* shrink each photo to max 1600px JPEG before upload, so the free 1 GB lasts the whole trip */
+function shrink(file){return new Promise(function(ok,bad){var img=new Image(),u=URL.createObjectURL(file);
+ img.onload=function(){var s=Math.min(1,1600/Math.max(img.naturalWidth,img.naturalHeight)),w=Math.round(img.naturalWidth*s),h=Math.round(img.naturalHeight*s);
+  var c=document.createElement("canvas");c.width=w;c.height=h;var g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,w,h);g.drawImage(img,0,0,w,h);URL.revokeObjectURL(u);
+  c.toBlob(function(b){b?ok({blob:b,w:w,h:h}):bad(new Error("encode"));},"image/jpeg",0.82);};
+ img.onerror=function(){URL.revokeObjectURL(u);bad(new Error("decode"));};img.src=u;});}
+
+var busy=false;
+function upload(files){
+ if(!sb){amsg("ต่อระบบซิงค์ไม่ได้ ยังอัปโหลดไม่ได้");return;}
+ if(!who||!CODE){askWho(function(){upload(files);});return;}
+ if(busy)return;busy=true;
+ var day=daySel.value,cap=document.getElementById("a-cap").value.trim().slice(0,120),done=0,fail=0,total=files.length,w=W();
+ var lbl=document.querySelector(".afile");lbl.style.opacity=".6";
+ (function next(i){
+  if(i>=total){busy=false;lbl.style.opacity="";fileIn.value="";
+   amsg(fail?("อัปโหลดได้ "+done+" จาก "+total+" รูป ลองรูปที่เหลืออีกครั้ง"):("อัปโหลดแล้ว "+done+" รูป"));if(done)document.getElementById("a-cap").value="";loadA();return;}
+  amsg("กำลังอัปโหลดรูป "+(i+1)+" จาก "+total+"...");
+  var path=day+"/"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,8)+".jpg";
+  shrink(files[i]).then(function(r){
+   return w.storage.from("album").upload(path,r.blob,{contentType:"image/jpeg",cacheControl:"31536000",upsert:false}).then(function(up){
+    if(up.error){throw up.error;}
+    return w.from("photos").insert({day:day,path:path,who:who,caption:cap||null,w:r.w,h:r.h}).then(function(ins){
+     if(ins.error){w.storage.from("album").remove([path]);throw ins.error;}done++;});});
+  }).catch(function(err){fail++;
+   var m=(err&&(err.message||err.error))||"";
+   if(badCode(err)||/row-level security|Unauthorized|AccessDenied/i.test(m)){busy=false;lbl.style.opacity="";amsg("รหัสทริปไม่ถูกต้อง ยังไม่ได้อัปโหลด");askWho(function(){upload(files);},"รหัสทริปไม่ถูกต้อง ลองใส่ใหม่");i=total;return "stop";}
+   if(/decode/.test(m))amsg("เปิดไฟล์รูปนี้ไม่ได้ ข้ามไปรูปถัดไป");
+  }).then(function(s){if(s!=="stop")next(i+1);});
+ })(0);
+}
+fileIn.addEventListener("change",function(){var f=[].slice.call(fileIn.files||[]).filter(function(x){return /^image\//.test(x.type)||/\.(heic|heif|jpe?g|png|webp)$/i.test(x.name);});if(f.length)upload(f);});
+document.getElementById("a-form").addEventListener("submit",function(e){e.preventDefault();});
+
+/* lightbox */
+var lb=document.createElement("div");lb.id="alb";lb.hidden=true;lb.setAttribute("role","dialog");lb.setAttribute("aria-modal","true");lb.setAttribute("aria-label","ดูรูปในอัลบั้ม");
+lb.innerHTML='<div class="top"><span id="alb-n"></span><button type="button" data-lb="x" aria-label="ปิด">ปิด ×</button></div><div class="stage"><img id="alb-img" alt=""><button type="button" class="prev" data-lb="p" aria-label="รูปก่อนหน้า">‹</button><button type="button" class="next" data-lb="n" aria-label="รูปถัดไป">›</button></div><div class="bot"><span class="bcap" id="alb-cap"></span><button type="button" class="del" data-lb="d">ลบรูปนี้</button></div>';
+document.body.appendChild(lb);
+var lastFocus=null,armedD=false;
+function show(){if(!view.length){close();return;}idx=(idx+view.length)%view.length;var p=view[idx],d=ADAYS.filter(function(x){return x[0]===p.day;})[0];
+ var im=document.getElementById("alb-img");im.src=url(p.path);im.alt=p.caption||"รูปทริป";
+ document.getElementById("alb-n").textContent=(d?d[1]:"")+" · "+(idx+1)+"/"+view.length+(p.who?" · "+NMA[p.who]+" ถ่าย":"");
+ document.getElementById("alb-cap").textContent=p.caption||"";
+ var del=lb.querySelector(".del");del.textContent="ลบรูปนี้";del.classList.remove("armed");armedD=false;
+ lb.querySelector(".prev").hidden=lb.querySelector(".next").hidden=view.length<2;}
+function open(i){lastFocus=document.activeElement;idx=i;show();lb.hidden=false;document.body.style.overflow="hidden";lb.querySelector('[data-lb="x"]').focus();}
+function close(){lb.hidden=true;document.body.style.overflow="";if(lastFocus&&lastFocus.focus)lastFocus.focus();}
+document.getElementById("a-book").addEventListener("click",function(e){var b=e.target.closest("[data-ai]");if(b)open(+b.dataset.ai);});
+lb.addEventListener("click",function(e){var b=e.target.closest("[data-lb]");if(!b){if(e.target===lb)close();return;}var a=b.dataset.lb;
+ if(a==="x")close();else if(a==="p"){idx--;show();}else if(a==="n"){idx++;show();}
+ else if(a==="d"){
+  if(!armedD){armedD=true;b.textContent="แตะอีกครั้งเพื่อลบ";b.classList.add("armed");return;}
+  if(!who||!CODE){askWho(null);return;}
+  var p=view[idx];b.disabled=true;b.textContent="กำลังลบ...";
+  W().from("photos").delete().eq("id",p.id).select("id").then(function(r){b.disabled=false;
+   if(badCode(r.error)||(!r.error&&(!r.data||!r.data.length))){close();askWho(null,"รหัสทริปไม่ถูกต้อง ลองใส่ใหม่");return;}
+   if(r.error){b.textContent="ลบไม่สำเร็จ ลองใหม่";return;}
+   W().storage.from("album").remove([p.path]);photos=photos.filter(function(x){return x.id!==p.id;});render();show();},
+   function(){b.disabled=false;b.textContent="ต่ออินเทอร์เน็ตไม่ได้";});}});
+document.addEventListener("keydown",function(e){if(lb.hidden)return;if(e.key==="Escape")close();else if(e.key==="ArrowLeft"){idx--;show();}else if(e.key==="ArrowRight"){idx++;show();}
+ else if(e.key==="Tab"){var f=[].slice.call(lb.querySelectorAll("button")).filter(function(x){return !x.hidden;});var i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus();}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus();}}});
+var sx=null;var stage=lb.querySelector(".stage");
+stage.addEventListener("touchstart",function(e){sx=e.touches[0].clientX;},{passive:true});
+stage.addEventListener("touchend",function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>50){idx+=dx<0?1:-1;show();}});
+
+render();
+if(sb){loadA();try{sb.channel("photos-live").on("postgres_changes",{event:"*",schema:"public",table:"photos"},function(){loadA();}).subscribe();}catch(e){}
+ document.addEventListener("visibilitychange",function(){if(!document.hidden)loadA();});}
+else amsg("ต่อระบบซิงค์ไม่ได้ ตอนนี้ยังดูหรือเพิ่มรูปไม่ได้");
+})();
+
+/* ---------- YouTube shot list ticks shared via Supabase (reuses the checks table, ids sh_<stop>_<n>) ---------- */
+(function(){
+function loadS(){if(!sb)return;sb.from("checks").select("item,who").like("item","sh%").then(function(r){if(r.error)return;
+ var t={};(r.data||[]).forEach(function(x){if(x.item.indexOf("sh_")===0)t[x.item]=x.who;});shotTicks=t;paintShots();},function(){});}
+shotSave=function(key,on,inp){
+ if(!sb){if(inp)inp.checked=!on;return;}
+ if(!who||!CODE){if(inp)inp.checked=!on;askWho(function(){var b=document.querySelector('[data-shot="'+key+'"]');if(b){b.checked=on;}shotSave(key,on,b);});return;}
+ if(on)shotTicks[key]=who;else delete shotTicks[key];paintShots();
+ var w=W();
+ var q=on?w.from("checks").upsert({item:key,who:who},{onConflict:"item",ignoreDuplicates:true})
+         :w.from("checks").delete().eq("item",key).select("item");
+ q.then(function(r){
+   if(badCode(r.error)||(!on&&!r.error&&(!r.data||!r.data.length))){askWho(null,"รหัสทริปไม่ถูกต้อง ลองใส่ใหม่");}
+   loadS();},function(){loadS();});};
+paintShots();
+if(sb){loadS();try{sb.channel("shots-live").on("postgres_changes",{event:"*",schema:"public",table:"checks"},function(){loadS();}).subscribe();}catch(e){}
+ document.addEventListener("visibilitychange",function(){if(!document.hidden)loadS();});}
+})();
+
+})();
+</script>
+
+<script>if("serviceWorker" in navigator&&location.protocol==="https:"){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
+
+</body>
+</html>
