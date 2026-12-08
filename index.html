@@ -634,6 +634,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
       <ul>
         <li>นกนางนวลที่สะพานจ้านเฉียว · <a href="https://www.chinadaily.com.cn/" target="_blank" rel="noopener">China Daily</a></li>
         <li>รถไฟใต้ดินสาย 8 และราคาที่พัก · <a href="https://www.trip.com/" target="_blank" rel="noopener">Trip.com</a> (เช็ก 8 ธ.ค. 2569)</li>
+        <li>ภาพถ่ายสถานที่จาก Wikimedia Commons ใช้ตามสัญญาอนุญาตที่ระบุใต้แต่ละภาพ ภาพย่อขนาดเพื่อแสดงผล</li>
         <li>สถานที่และอาหารบางส่วนมาจากความรู้ทั่วไป ยังไม่ได้เช็กกับแหล่งข้อมูลล่าสุด</li>
         <li>แพลนต้าเหลียนเดิมยังเปิดดูได้ที่ <a href="dalian.html">หน้าต้าเหลียน</a></li>
         <li>ราคาและเวลาเปิดปิดเป็นค่าประมาณ ควรเช็กอีกครั้งก่อนไป</li>
@@ -738,7 +739,23 @@ var FOOD=[
  {n:"ถังหูลู่",z:"糖葫芦",w:"ผลไม้เคลือบน้ำตาลเสียบไม้ ขนมหน้าหนาว",s:"heart"}
 ];
 var PACK=["พาสปอร์ตเหลืออายุเกิน 6 เดือน","ผูกบัตรกับ Alipay หรือ WeChat Pay","VPN หรือซิมโรมมิ่ง","แจ็กเก็ตกันลม และฮีทเทค","หมวกไหมพรม ถุงมือ ผ้าพันคอ","แผ่นแปะร้อน","รองเท้าพื้นกันลื่นที่เดินขึ้นเนินสบาย","ถุงเท้าหนาและเสื้อสเวตเตอร์","ยาประจำตัวและยาสามัญ","สำเนาพาสปอร์ต (เก็บแยกกับตัวจริง)","เสื้อสีแดงหรือขาวไว้ถ่ายรูปทะเล","ทิชชูพกพา","ปลั๊กแปลงขา Type I (สามขาแบน) ไฟ 220V เท่าไทย","ถุงมือแบบทัชสกรีนได้","ลิปบาล์มและครีมทาผิว อากาศแห้งมาก","เงินสดหยวนเล็กน้อย ~500 หยวน","เอกสารประกันและการจองแบบออฟไลน์","จองที่พักแถวสถานีรถไฟชิงเต่า","เช็กงานเคานต์ดาวน์ที่อ่าวฝูซาน","พาวเวอร์แบงก์"];
-var PHOTOS={};
+var PHOTOS={
+ hotel:{u:"images/qd-hotel.jpg",c:"สถานีรถไฟชิงเต่า ย่านที่จะพัก (ไม่ใช่รูปที่พัก)",a:"Windmemories",l:"CC BY-SA 4.0",p:"https://commons.wikimedia.org/wiki/File:20240730_Qingdao_Railway_Station_01.jpg"},
+ zhanqiao:{u:"images/qd-zhanqiao.jpg",c:"สะพานจ้านเฉียว ปลายสะพานคือศาลาหุยหลานเก๋อ",a:"K.Y.K.Z.K.",l:"CC BY-SA 4.0",p:"https://commons.wikimedia.org/wiki/File:Zhanqiao_pier_with_Little_Qingdao_Isle.jpg"},
+ pichaiyuan:{u:"images/qd-pichaiyuan.jpg",c:"ตรอกอาหารพีไฉหยวน",a:"Sprt98",l:"CC BY-SA 4.0",p:"https://commons.wikimedia.org/wiki/File:%E5%8A%88%E6%9F%B4%E9%99%A2%E5%86%85%E9%83%A82024031004.jpg"},
+ cathedral:{u:"images/qd-cathedral.jpg",c:"โบสถ์เซนต์ไมเคิล มองจากถนนด้านหน้า",a:"Windmemories",l:"CC BY-SA 4.0",p:"https://commons.wikimedia.org/wiki/File:20240730_St._Michael%27s_Cathedral,_Qingdao_01.jpg"},
+ daxue:{u:"images/qd-daxue.jpg",c:"แนวกำแพงแดงริมถนนในเขตซื่อหนาน (น่าจะเป็นแถวถนนต้าเสวีย แต่ยังยืนยันจุดไม่ได้)",a:"Kobe Bryn",l:"CC BY 3.0",p:"https://commons.wikimedia.org/wiki/File:Shinan,_Qingdao,_Shandong,_China_-_panoramio_(213).jpg"},
+ xiaoyushan:{u:"images/qd-xiaoyushan.jpg",c:"เนินเสี่ยวหยูซานกับหลังคาแดง มองจากทะเล",a:"Windmemories",l:"CC BY-SA 4.0",p:"https://commons.wikimedia.org/wiki/File:20240729_View_around_Xiaoyushan,_Qingdao.jpg"},
+ badaguan:{u:"images/qd-badaguan.jpg",c:"บ้านยุโรปในปาต้ากวน ถ่ายเดือนธันวาคม",a:"Windmemories",l:"CC BY-SA 4.0",p:"https://commons.wikimedia.org/wiki/File:20151212_Badaguan_02.jpg"},
+ beer:{u:"images/qd-beer.jpg",c:"ป้ายไฟที่พิพิธภัณฑ์เบียร์ชิงเต่าตอนกลางคืน",a:"Matthew Summerton",l:"CC BY-SA 3.0",p:"https://commons.wikimedia.org/wiki/File:Tsingtao_Brewery_Museum_20091001.jpg"},
+ taidong:{u:"images/qd-taidong.jpg",c:"ป้ายไฟร้านค้าย่านไถตง",a:"CHENG SHIYI",l:"CC0",p:"https://commons.wikimedia.org/wiki/File:Qingdao_Taidong_Pedestrian_Street.jpg"},
+ xinhao:{u:"images/qd-xinhao.jpg",c:"หอชมวิวทรงเห็ดสีแดงบนเนินซิ่นห่าวซาน",a:"风之清扬",l:"CC BY-SA 3.0",p:"https://commons.wikimedia.org/wiki/File:XinHaoShan_Park_of_Qingdao.JPG"},
+ olympic:{u:"images/qd-olympic.jpg",c:"ท่าเรือยอชต์ ศูนย์เรือใบโอลิมปิก",a:"Baishiya_白石崖",l:"CC BY 2.0",p:"https://commons.wikimedia.org/wiki/File:%E9%9D%92%E5%B2%9B%E5%A5%A5%E5%B8%86%E4%B8%AD%E5%BF%83_2013-09-26.jpg"},
+ wusi:{u:"images/qd-wusi.jpg",c:"ประติมากรรมลมเดือนห้า จัตุรัสอู่ซื่อ ตอนเปิดไฟ",a:"Kiddokidoki",l:"CC BY 3.0",p:"https://commons.wikimedia.org/wiki/File:May_Fourth_Square_Twilight.jpg"},
+ countdown:{u:"images/qd-countdown.jpg",c:"ไลต์โชว์ตึกริมอ่าวฝูซานตอนกลางคืน",a:"K.Y.K.Z.K.",l:"CC BY-SA 4.0",p:"https://commons.wikimedia.org/wiki/File:Fushan_Bay_at_night.jpg"},
+ gullam:{u:"images/qd-gullam.jpg",c:"สะพานจ้านเฉียวมองจากริมหาด",a:"Windmemories",l:"CC BY-SA 4.0",p:"https://commons.wikimedia.org/wiki/File:20240729_Zhanqiao_01.jpg"},
+ airport:{u:"images/qd-airport.jpg",c:"สนามบินนานาชาติเจียวตง ชิงเต่า",a:"Timothytyy",l:"CC BY-SA 4.0",p:"https://commons.wikimedia.org/wiki/File:Qingdao_Jiaodong_International_Airport%27s_Terminal.jpg"}
+};
 function photo(id){var p=PHOTOS[id];if(!p)return "";
  return '<figure class="photo"><img src="'+p.u+'" alt="'+esc(p.c)+'" loading="lazy"><figcaption><b>'+esc(p.c)+'</b> · ภาพ: '+esc(p.a)+' · <a href="'+p.p+'" target="_blank" rel="noopener">'+esc(p.l)+'</a> · '+esc(p.s||"Wikimedia Commons")+'</figcaption></figure>';}
 var PT={

@@ -1,5 +1,5 @@
 /* Offline cache for the Dalian trip page. The build stamps VERSION so each deploy refreshes the cache. */
-const VERSION = "20261208194729";
+const VERSION = "20261208195759";
 const CACHE = "dalian-" + VERSION;
 const CORE = [
   "./", "./index.html", "./manifest.webmanifest", "./vendor/supabase.js",
@@ -13,6 +13,21 @@ const CORE = [
   "./images/kuahai.jpg",
   "./images/lingjiao.jpg",
   "./images/mall.jpg",
+  "./images/qd-airport.jpg",
+  "./images/qd-badaguan.jpg",
+  "./images/qd-beer.jpg",
+  "./images/qd-cathedral.jpg",
+  "./images/qd-countdown.jpg",
+  "./images/qd-daxue.jpg",
+  "./images/qd-gullam.jpg",
+  "./images/qd-hotel.jpg",
+  "./images/qd-olympic.jpg",
+  "./images/qd-pichaiyuan.jpg",
+  "./images/qd-taidong.jpg",
+  "./images/qd-wusi.jpg",
+  "./images/qd-xiaoyushan.jpg",
+  "./images/qd-xinhao.jpg",
+  "./images/qd-zhanqiao.jpg",
   "./images/ride.jpg",
   "./images/russia.jpg",
   "./images/tram.jpg",
