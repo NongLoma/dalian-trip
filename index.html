@@ -323,6 +323,13 @@ footer > div{flex:1 1 260px;min-width:0}
 #bigcard .bc-close{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:max(14px,env(safe-area-inset-right,0px));border:0;background:#f0605a;color:#fff;font-family:var(--f-display);font-weight:700;border-radius:999px;padding:8px 18px;font-size:15px}
 #bigcard .bc-tap{font-size:13px;color:#a397aa}
 
+/* pull to refresh (app mode) */
+.ptr{position:fixed;left:50%;top:0;z-index:40;display:flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;background:var(--surface);border:2px solid var(--line);box-shadow:0 4px 0 var(--line);font-family:var(--f-display);font-size:14px;font-weight:700;color:var(--ink);transform:translate(-50%,-60px);opacity:0;pointer-events:none;white-space:nowrap}
+.ptr .ar{display:inline-block;transition:transform .15s}
+.ptr.ready .ar{transform:rotate(180deg)}
+.ptr.ready{border-color:var(--accent)}
+.ptr.go .ar{animation:ptrspin .8s linear infinite}
+@keyframes ptrspin{to{transform:rotate(360deg)}}
 /* side section menu */
 section.block,.dayview,#plan{scroll-margin-top:84px}
 .sidenav{position:fixed;right:max(14px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);z-index:20;display:flex;flex-direction:column;gap:4px;background:var(--surface);padding:8px;border-radius:24px;border:2px solid var(--line);box-shadow:0 6px 18px rgba(59,47,69,.16)}
@@ -1034,6 +1041,22 @@ function pbody(t){var parts=t.split(/\s*[①②③④⑤⑥⑦⑧⑨]\s*/),head=
  if(parts.length===1)head+=list,list="";var long=t.length>150;
  return '<div class="pbody'+(long?' clamp':'')+'"><div class="ptxt">'+esc(head)+'</div>'+list+(long?'<button class="pmore" type="button" aria-expanded="false">อ่านต่อ ▾</button>':'')+'</div>';}
 document.addEventListener("click",function(e){var b=e.target.closest(".pmore");if(!b)return;var w=b.parentNode,o=w.classList.toggle("open");b.textContent=o?"ย่อ ▴":"อ่านต่อ ▾";b.setAttribute("aria-expanded",o);});
+/* pull to refresh: only in the installed app (browsers already have their own) */
+(function(){
+ var app=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true||/[?&]ptr=1/.test(location.search);
+ if(!app||!("ontouchstart" in window))return;
+ var el=document.createElement("div");el.className="ptr";el.setAttribute("aria-hidden","true");el.innerHTML='<span class="ar">↓</span><span class="tx">ดึงลงเพื่อโหลดใหม่</span>';document.body.appendChild(el);
+ var y0=null,d=0,TH=80,busy=false,tx=el.querySelector(".tx");
+ function show(v){var off=Math.min(v,TH*1.4);el.style.transition="none";el.style.opacity=Math.min(1,v/40);el.style.transform="translate(-50%,"+(off-50)+"px)";var r=v>=TH;el.classList.toggle("ready",r);tx.textContent=r?"ปล่อยเพื่อโหลดใหม่":"ดึงลงเพื่อโหลดใหม่";}
+ function hide(){el.style.transition="transform .25s,opacity .25s";el.style.opacity=0;el.style.transform="translate(-50%,-60px)";el.classList.remove("ready");}
+ addEventListener("touchstart",function(e){if(busy||e.touches.length!==1||window.scrollY>0||document.querySelector(".navsheet:not([hidden])")){y0=null;return;}y0=e.touches[0].clientY;d=0;},{passive:true});
+ addEventListener("touchmove",function(e){if(y0===null)return;var dy=e.touches[0].clientY-y0;if(dy<=0||window.scrollY>0){if(d>0)hide();d=0;return;}d=dy*0.5;if(e.cancelable)e.preventDefault();show(d);},{passive:false});
+ addEventListener("touchend",function(){if(y0===null)return;y0=null;if(d>=TH){busy=true;el.classList.add("go");el.classList.remove("ready");tx.textContent="กำลังโหลด…";el.style.transition="transform .2s";el.style.transform="translate(-50%,14px)";
+   var done=function(){location.reload();};
+   if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration)navigator.serviceWorker.getRegistration().then(function(r){return r&&r.update();}).catch(function(){}).then(done);else done();}
+  else hide();d=0;});
+ addEventListener("touchcancel",function(){y0=null;d=0;hide();});
+})();
 /* side section menu + back to top */
 var NAV=[["top","plane","กลับขึ้นบนสุด"],["plan","pin","แผนรายวัน"],["budget-sec","suitcase","งบ"],["prep-sec","star","ก่อนบิน"],["picks-sec","heart","หัวใจของเรา"],["food-sec","bowl","กินอะไรดี"],["album-sec","camera","อัลบั้ม"],["expense-sec","bag","ค่าใช้จ่าย"],["ideas-sec","star","ไอเดียเพิ่ม"],["tips-sec","snow","ข้อควรรู้"],["pack-sec","camera","เช็กลิสต์"]];
 function navLinks(withLabel){return NAV.map(function(n,i){return (i===1?'<hr>':'')+'<a href="#'+n[0]+'" data-go="'+n[0]+'" aria-label="'+n[2]+'">'+icon(n[1])+(withLabel?'<span>'+n[2]+'</span>':'<span class="lb">'+n[2]+'</span>')+'</a>';}).join("");}
