@@ -1069,7 +1069,7 @@ var sheetNav=document.createElement("nav");sheetNav.className="navsheet";sheetNa
 function closeNav(){sheetNav.hidden=true;fab.setAttribute("aria-expanded","false");fab.innerHTML=icon("pin");}
 fab.addEventListener("click",function(e){e.stopPropagation();if(sheetNav.hidden){sheetNav.hidden=false;fab.setAttribute("aria-expanded","true");fab.textContent="✕";}else closeNav();});
 document.addEventListener("click",function(e){if(!sheetNav.hidden&&!e.target.closest(".navsheet")&&e.target!==fab)closeNav();var a=e.target.closest("[data-go]");if(!a)return;e.preventDefault();closeNav();
- if(a.dataset.go==="top")window.scrollTo({top:0,behavior:"smooth"});else{var t=document.getElementById(a.dataset.go);if(t)t.scrollIntoView({behavior:"smooth",block:"start"});}});
+ if(a.dataset.go==="top")window.scrollTo({top:0,behavior:"smooth"});else if(a.dataset.go==="plan"){var pk=document.getElementById("plan"),dv=document.getElementById("dayview");if(pk&&dv)window.scrollTo({top:Math.max(0,dv.getBoundingClientRect().top+window.scrollY-pk.offsetHeight),behavior:"smooth"});}else{var t=document.getElementById(a.dataset.go);if(t)t.scrollIntoView({behavior:"smooth",block:"start"});}});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!sheetNav.hidden){closeNav();fab.focus();}});
 var heroEl=document.querySelector(".hero");
 function onScroll(){var past=heroEl.getBoundingClientRect().bottom<80;fab.classList.toggle("hide",!past&&sheetNav.hidden);}
