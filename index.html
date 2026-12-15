@@ -145,6 +145,12 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .photo figcaption b{font-family:var(--f-display);color:#3b2f45;font-size:13px}
 .photo figcaption a{color:#6b5f73}
 .card p{margin:4px 0 0;font-size:15px}
+.card .pbody{margin:6px 0 0;font-size:15px;line-height:1.75}
+.card .pbody.clamp:not(.open) .ptxt{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card .pbody ol{margin:6px 0 0;padding-left:1.4em}
+.card .pbody li{margin:3px 0}
+.card .pbody.clamp:not(.open) ol{display:none}
+.pmore{display:inline-block;margin-top:4px;background:none;border:0;padding:4px 0;color:var(--accent);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
 .zh{font-size:14px;color:var(--muted);margin-top:6px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
 .zh a{font-size:13px;text-decoration:none;border-bottom:1.5px solid currentColor;font-weight:600}
 .copy{border:0;background:var(--k-sky-soft);color:var(--ink);border-radius:999px;font-size:12px;padding:2px 10px}
@@ -351,7 +357,8 @@ section.block,.dayview,#plan{scroll-margin-top:84px}
   .card{padding:14px 14px 12px}
   .card .cstk{position:static;float:left;margin:0 10px 2px 0}
   .card .cstk .stk{width:40px;height:40px}
-  .card h3{min-height:40px;font-size:17px}
+  .card h3{min-height:40px;font-size:17px;line-height:1.45}
+  .card .pbody,.card .zh,.card .tags{clear:both}
   .photo{margin:10px 0 4px;max-width:100%;clear:both}
   .sunbar .s{left:70%}
   .dayhead h2{font-size:24px}
@@ -912,7 +919,7 @@ function renderDay(){var d=DAYS[cur];var v=document.getElementById("dayview");
  h+='<ol class="timeline">'+d.stops.map(function(s,i){
   var tags=(s.c?'<span class="tag cost">'+esc(s.c)+'</span>':"")+(s.ph?'<span class="tag photo">มุมถ่ายรูป</span>':"")+s.src.map(function(n){return '<span class="tag '+SRC[n][1]+'">'+SRC[n][0]+'</span>';}).join("")+(s.k==="sunset"?'<span class="tag sun">ไปให้ทันแสง</span>':"");
   var zh=!s.zh?'':'<div class="zh"><span>'+esc(s.zh)+'</span>'+(s.id in TAXI?'<button class="taxi" data-taxi="'+s.id+'">การ์ดแท็กซี่</button>':'')+'<button class="copy" data-copy="'+esc(s.zh.split(" · ")[0])+'">คัดลอกชื่อจีน</button>'+(s.q?'<a href="https://uri.amap.com/search?keyword='+encodeURIComponent(s.q)+'" target="_blank" rel="noopener">เปิดใน Amap</a>':"")+'<a href="https://www.bing.com/images/search?q='+encodeURIComponent(s.img||s.q||s.zh.split(" · ")[0])+'" target="_blank" rel="noopener">ดูรูปจริง</a></div>';
-  return '<li class="stop'+(s.k?" "+s.k:"")+'" data-stop="'+s.id+'" style="animation-delay:'+(i*80)+'ms"><div class="when">'+esc(s.w)+'</div><div class="card"><span class="cstk">'+stk(s.st,48,i%2?8:-8)+'</span>'+heartBtn(s.id)+'<h3>'+esc(s.h)+'</h3>'+photo(s.id)+'<p>'+esc(s.p)+'</p>'+zh+'<div class="tags">'+tags+'</div>'+ptip(s.id)+shots(s.id)+'</div></li>';}).join("")+'</ol>';
+  return '<li class="stop'+(s.k?" "+s.k:"")+'" data-stop="'+s.id+'" style="animation-delay:'+(i*80)+'ms"><div class="when">'+esc(s.w)+'</div><div class="card"><span class="cstk">'+stk(s.st,48,i%2?8:-8)+'</span>'+heartBtn(s.id)+'<h3>'+esc(s.h)+'</h3>'+photo(s.id)+pbody(s.p)+zh+'<div class="tags">'+tags+'</div>'+ptip(s.id)+shots(s.id)+'</div></li>';}).join("")+'</ol>';
  if(d.alt)h+='<div class="alt"><b>'+esc(d.alt[0])+'</b> '+esc(d.alt[1])+'</div>';
  v.innerHTML=h;v.setAttribute("aria-labelledby","tab-"+d.id);
  store("dl-day",String(cur));if(typeof markNow==="function")markNow();paintShots();}
@@ -1022,6 +1029,11 @@ document.addEventListener("click",function(e){
  var p=e.target.closest("[data-phr]");if(p){var x=PHRASES[+p.dataset.phr];showBig("ยื่นให้คนจีนอ่าน","",x[0],x[1]);}
 });
 
+/* readable stop text: numbered steps as a list, long text folded */
+function pbody(t){var parts=t.split(/\s*[①②③④⑤⑥⑦⑧⑨]\s*/),head=parts.shift(),list=parts.length>1?'<ol>'+parts.map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+'</ol>':(parts.length?' '+parts[0]:"");
+ if(parts.length===1)head+=list,list="";var long=t.length>150;
+ return '<div class="pbody'+(long?' clamp':'')+'"><div class="ptxt">'+esc(head)+'</div>'+list+(long?'<button class="pmore" type="button" aria-expanded="false">อ่านต่อ ▾</button>':'')+'</div>';}
+document.addEventListener("click",function(e){var b=e.target.closest(".pmore");if(!b)return;var w=b.parentNode,o=w.classList.toggle("open");b.textContent=o?"ย่อ ▴":"อ่านต่อ ▾";b.setAttribute("aria-expanded",o);});
 /* side section menu + back to top */
 var NAV=[["top","plane","กลับขึ้นบนสุด"],["plan","pin","แผนรายวัน"],["budget-sec","suitcase","งบ"],["prep-sec","star","ก่อนบิน"],["picks-sec","heart","หัวใจของเรา"],["food-sec","bowl","กินอะไรดี"],["album-sec","camera","อัลบั้ม"],["expense-sec","bag","ค่าใช้จ่าย"],["ideas-sec","star","ไอเดียเพิ่ม"],["tips-sec","snow","ข้อควรรู้"],["pack-sec","camera","เช็กลิสต์"]];
 function navLinks(withLabel){return NAV.map(function(n,i){return (i===1?'<hr>':'')+'<a href="#'+n[0]+'" data-go="'+n[0]+'" aria-label="'+n[2]+'">'+icon(n[1])+(withLabel?'<span>'+n[2]+'</span>':'<span class="lb">'+n[2]+'</span>')+'</a>';}).join("");}
